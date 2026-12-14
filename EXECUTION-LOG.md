@@ -267,3 +267,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Duplicate same-head CI run `49287658841` remains in progress; keep distinct from `49287647394`.
 - Remaining acceptance: inspect completed exact-head installer + smoke + manifest/hash, then verify CustomersPage at real runtime widths (1280px and minimum 1024px). Do not merge #168 or begin another mission before PO-06 closes and PO explicitly approves merge.
 - Updated LIVE-HANDOFF.md first with the above correction; no product repository files or code were changed in this status refresh.
+
+
+## 2026-12-14 — PR #168 Setup artifact produced and hash verified
+- Installer job `151656334920` completed SUCCESS; Inno Setup generated and uploaded the Setup EXE. Branch release-publish rehearsal passed; main release and Stage-2 publish steps were skipped as expected.
+- Artifact `kando-hub-c87-setup-exe`, ID `16753038030`, ZIP 92,107,728 bytes; ZIP SHA256 `a7ce058a65a9eb19e8ad6df5996da0741388185ad0ec2d71ffb0c17e6a148866`.
+- Independently downloaded/extracted ZIP; exactly one member `Kandoo-Setup-x64.exe`, 92,585,994 bytes; EXE SHA256 `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6`.
+- Artifact URL: https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/49287647394/artifacts/16753038030 ; expiration 2026-12-21.
+- No dedicated installer-smoke job/step is present in this run's observed installer job. Do not claim installer smoke, upgrade, or uninstall success.
+- Workflow-level CI run `49287647394` still reports in_progress although installer job succeeded; verify remaining jobs/final conclusion. Duplicate PR CI `49287658841` also remains in progress.
+- PO-06 acceptance still requires PO runtime inspection of CustomersPage at 1280px and minimum 1024px. No merge or release; SmartScreen remains PO-owned.
