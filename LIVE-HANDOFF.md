@@ -275,3 +275,21 @@ The remaining gap is not a reason to rewrite #154/#164. The smallest safe next s
 - No product code changed; Cloud changes remain intact.
 - PO decision required before the focused layout patch/test is implemented.
 - Current assistant mission remains PO-06 until approved and verified, or explicitly deferred by PO.
+
+
+## PO-06 implementation checkpoint — PR #168 (2026-12-14)
+
+PO approved the focused implementation after the source audit. A minimal patch was created on a new branch from current main, preserving Cloud's merged #154/#164 work.
+
+- PR: https://github.com/majid-ghanbari-dost/Kandoo/pull/168
+- Branch: `fix/po06-customer-panel-measured-width-20261214`
+- Exact head: `5afadcf5577446c2f7277293daf1192395da1520`
+- Base: main `2ec36de35c1760b4ddf279d5ee753175600b09e3`
+- Only two files changed: `src/Kandoo.App/CustomersPage.xaml.cs` and existing `tests/Kandoo.App.Tests/PO01CustomerDetailLayoutTests.cs`.
+- Layout now responds to `MasterDetailGrid.Width`; side-by-side threshold is 380px master + 320px detail + 20px gap = 720px. Side-by-side keeps a fixed 320px detail column; narrow mode stacks the card below the list.
+- Existing #154/#164 320px XAML minimum, theme handling, customer selection/data flow, and design files are untouched.
+- Regression test extended to verify measured grid width, design minimums, and removal of the outer-page width decision.
+- PR created open/unmerged. CI runs queued at checkpoint: CI run `49286985861`; Kandoo App run `49286985870`.
+- Runtime visual/layout acceptance is not yet established. Inspect exact-head CI and artifacts before declaring done; do not merge without PO approval.
+
+Current active mission remains PO-06 until exact-head checks and available Windows visual evidence are reviewed. No other mission may start yet.
