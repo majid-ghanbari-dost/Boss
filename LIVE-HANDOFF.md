@@ -659,3 +659,16 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - PO-06 and PO-01 are CLOSED by direct PO confirmation from the newly installed Windows build. The isolated PO-06 screenshot run is no longer a blocker.
 
 **Status:** PO-12 ACTIVE — audit evidence gathered, product-code changes blocked pending PO copy/scope ruling.
+
+
+## PO-12 — Technical Challenge نهایی شد؛ منتظر تأیید اجرایی PO (2026-12-14)
+
+- PO سیاست پیشنهادی اصطلاحات را تأیید کرد؛ این تأیید به‌معنای مجوز Merge نیست.
+- سند چالش فنی با متن‌های دقیق و معیارهای پذیرش ساخته شد: [PO-12 Technical Challenge](https://github.com/majid-ghanbari-dost/kandoo-executive-handoff/blob/main/challenges/PO-12-USER-FACING-TERMINOLOGY.md).
+- ممیزی کد نشان داد پیام ابطال فعلی صرفاً برچسب موفقیت تنظیم می‌کند و رخداد ابطال را ذخیره/ارسال نمی‌کند؛ بنابراین متن صادقانه پیشنهادی «امکان ابطال فاکتور در این نسخه هنوز فعال نیست.» است. پیاده‌سازی قابلیت ابطال خارج از این مأموریت است.
+- سه وضعیت برگشت از هم تفکیک شده‌اند: همگام‌سازی موفق، ثبت محلی همراه با به‌روزرسانی واقعی موجودی سرویس، و ثبت محلی بدون تغییر موجودی سرویس. متن هر وضعیت نباید ادعای همگام‌سازی کاذب داشته باشد.
+- شناسه داخلی بازبینی از UI عادی پنهان می‌شود؛ داده و گزارش پشتیبانی حفظ می‌شود. نگاشت فارسی فیلدهای شناخته‌شده فقط در صورت حفظ قرارداد API و امکان تست وارد scope خواهد شد.
+- URL خام دانلود و کدهای HTTP/Exception از پیام عادی حذف می‌شوند؛ نشانی شبکه محلی دستگاه برای جفت‌سازی گوشی باقی می‌ماند.
+- هیچ فایل محصولی تغییر نکرده است. گام بعدی فقط پس از تأیید اجرایی PO: شاخه مستقل، patch محدود، تست‌های PO12 و CI. PR بدون تأیید جداگانه PO ادغام نمی‌شود.
+
+**وضعیت:** PO-12 — سیاست واژگانی تأیید شد؛ Technical Challenge آماده است؛ اجرای کد در انتظار تأیید اجرایی سند.
