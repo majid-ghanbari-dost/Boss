@@ -471,3 +471,15 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Source-level PO-06 finding: customer row grid has fixed columns 130+130+120px, ColumnSpacing 8px across 3 gaps (24px), and horizontal padding 16px each side (32px): minimum row width = 436px. Detail card minimum = 320px; MasterDetailGrid spacing = 20px. Therefore side-by-side content threshold must be at least 436+320+20 = 776px, while current code uses 720px based on an incorrect 380px master width. This is a demonstrated source-level sizing mismatch; runtime evidence is still being collected.
 - Do not change product code yet. First inspect actual Page-Customers screenshot and observed window bounds from the current-main-derived Windows run. If it confirms overflow in the 720–776px content-width band, prepare the focused Technical Challenge and obtain PO approval before changing the layout threshold.
 - Existing PR #154/#164/#169 implementation remains preserved; no reimplementation and no merge.
+
+
+## 2026-12-14 — Mission transition: PO-06/PO-01 closed; PO-12 audit started
+
+- PO directly confirmed the Customers page issue is resolved in the newly installed Windows app. PO-06 closed; stop the pending visual evidence effort and preserve merged work.
+- PO directly confirmed the contrast/readability issue is resolved in the newly installed Windows app. PO-01 closed; no further work unless a regression is reported.
+- Current product main inspected for PO-12. Existing test `tests/Kandoo.App.Tests/PO12TechnicalWordsTests.cs` covers SetupWizard and Devices page only (Persian «هاب» string literal checks and exception leakage in wizard); it does not provide a complete nine-page terminology audit.
+- `docs/questions/Q-C-HOLOO-09.md` is a historical open question, not current proof. It explicitly says authoritative wording for save failure, duplicate, name clash, and permission-refused messages needs PO/designer approval. Revalidate each cited leak on current main before proposing changes.
+- Current-main spot checks still identify candidate visible-copy leaks requiring confirmation: Settings XAML labels mention «سرویس کندو»/Hub in status/support areas and contains a developer diagnostics panel; ReviewQueue status text says «اتصال مستقیم به Hub»/«اتصال هاب»; InvoiceDetails contains «ثبت ... در هاب»; Devices has a user-facing error path and a hidden/internal technical implementation; InvoicesList fallback says «تنظیمات هاب فراهم نشده است»; customer/returns data-source messages include HTTP 404 and «هاب». Need distinguish visible release surfaces from comments, logs, internal identifiers, and dev-only UI.
+- No product code changed. Next step is to finish the current-main page-by-page visibility audit and prepare a focused PO-12 Technical Challenge with exact file/line, release visibility, proposed plain-Persian replacement, and any copy decision requiring PO ruling. Preserve #151/#166 and existing tests; no merge without approval.
+
+**Status:** PO-06 CLOSED; PO-01 CLOSED; PO-12 ACTIVE.
