@@ -518,3 +518,14 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Next: after challenge approval, implement on a focused branch, add/extend `PO12TechnicalWordsTests`, run CI, and present the unmerged PR for PO review.
 
 **Status:** PO-12 audit complete; technical challenge published; implementation approval pending.
+
+
+## 2026-12-15 02:14 +03:30 — GitHub reconciliation and invoice revocation gate
+
+- Directly verified product main HEAD e2e12025af62630efc6271611fc9bcc482ce0a45 (M-042 documentation/status refresh); latest main-latest Windows release remains tied to #169 merge commit 16bff5090c58ef882304485cd7a1408420872de0. Setup asset 92,576,123 bytes; recorded SHA-256 b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f. Do not claim it was rebuilt from the later docs-only HEAD.
+- Release lists an Android APK (43,970,817 bytes); device acceptance and artifact-to-approved-commit identity remain separate gates.
+- Eight open PRs observed: #165, #159, #146, #143, #141, #129, #127, #88. Preserve existing stale/superseded triage; do not treat count as progress or merge stale branches.
+- PO-06, PO-01 and Windows startup are closed by PO confirmation; SmartScreen remains PO-owned.
+- Invoice revocation recommendation: separate audited/idempotent terminal transition to REVOKED, preserve immutable invoice/snapshot, record reason/actor/time/operation/device attribution; refund and inventory return are separate operations. invoice.cancel remains draft-only.
+- PO has not yet explicitly approved this permanent policy. No product branch/code/PR created. Continue contract investigation only; after policy approval prepare a focused Technical Challenge, then obtain separate implementation approval. No merge without PO approval.
+- LIVE-HANDOFF updated in commit ba3cb5e4f563837bb4b4bd7413dcf74855a70201.
