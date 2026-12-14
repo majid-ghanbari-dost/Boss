@@ -485,3 +485,9 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - PR-run smoke artifact ID `16784206846`; artifact archive digest `sha256:7e23aaadb10fcff58e3335043be4f76943fb7743c154fef19b25a9233c0f3645`.
 - PO must still install and confirm visible launch on their own PC before marking the original no-window defect accepted. Do not touch Windows SmartScreen; it remains PO-owned.
 - Next: monitor main workflows on merge commit, verify the published main-latest Setup artifact and compute/record the actual Setup.exe SHA-256; then provide PO the exact new installer link and concise test instructions.
+
+
+## 2026-12-14 17:02 UTC — Post-merge main CI started
+- Verified main is exactly merge commit `16bff5090c58ef882304485cd7a1408420872de0` (PR #169 merged/closed).
+- Main CI run `49342147768` and Kandoo App run `49342147506` are now IN_PROGRESS on the merge commit. At latest poll, design evidence, board rendering, Linux build/tests, Windows build, and App tests + Windows + Android job are running; no failure reported.
+- Keep delivery gated on these post-merge workflows, then retrieve the main-latest Setup artifact, verify its actual EXE SHA-256/manifest, and share the new installer to PO. Do not treat PR artifact ZIP digest as the EXE hash.
