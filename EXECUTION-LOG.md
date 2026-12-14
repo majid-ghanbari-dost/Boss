@@ -303,3 +303,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Installer smoke's MAUI launch check is SOFT and only checks that process survives 15 seconds. The M-025 checks validate Hub HTTP health/reopen, not visible HWND. Shortcut check validates existence/target only; it does not activate the shortcut or verify window creation.
 - This confirms CI's previous green result did not establish that the user's desktop window would appear. No root cause established; no product code changed; no merge or broad revert.
 - Next: inspect installer shortcut/publish definition, locate early crash-report implementation, instrument startup from Program.Main onward, and add interactive Windows visible-window hard gate. Preserve PR #168 customer-layout changes and all Cloud-completed work. SmartScreen remains PO-owned.
+
+
+## 2026-12-14 — PR #167/#168 exact startup comparison
+- Compared exact startup files from previously PO-confirmed PR #167 head `d05e0607cfc4f34e15483bfdf585279b63912665` and failing PR #168 head `38a3722f14cc870457e220eab757cec834a2dc47`.
+- #168 is based on main `2ec36de35c1760b4ddf279d5ee753175600b09e3`, not #167; it omits #167's startup correction.
+- #167's `Program.cs` registers early Windows startup diagnostics and wraps COM/WinUI Application.Start/callback in guarded logging. #168's Program.cs has neither.
+- #167's `App.xaml.cs` moves Hub startup from the App constructor to CreateWindow and skips app-wide startup for SetupWizardPage, preserving the Setup wizard's proof-bearing supervisor. #168 starts Hub synchronously in the App constructor before InitializeComponent and before determining root page, reintroducing the exact ownership/startup race addressed by #167.
+- #167's `MauiProgram.cs` also logs MAUI creation, window creation, and WindowChrome stages; #168 omits these diagnostics.
+- This is a concrete regression from the earlier PO-confirmed working candidate and the leading likely explanation for the no-window symptom; still not a local reproduction, so not stated as absolute proof.
+- Recommended scoped fix: retain #168 customer-layout changes and integrate the reviewed #167 startup correction into a new exact-head candidate; add/retain hard visible-HWND installer smoke; generate a new Setup artifact. No merge or broad revert. Await explicit PO approval before making this integration patch.
