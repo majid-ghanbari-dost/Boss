@@ -401,3 +401,25 @@ This update supersedes the earlier note that installer smoke was not yet present
 
 ### Remaining PO-06 gate
 Automated CI and installer smoke are green. The only remaining acceptance for this focused mission is PO visual confirmation of the customer directory at 1280px and minimum 1024px, including panel visibility/clipping and responsive transition. Generic app captures do not navigate to CustomersPage. PR #168 remains OPEN and unmerged; no release was published. Do not start the next mission until PO-06 is accepted. No SmartScreen work is assigned to the assistant.
+
+
+## BLOCKER — PO reports PR #168 Setup installs but Kandoo does not open (2026-12-14)
+
+PO manually downloaded and installed the exact candidate Setup artifact `kandoo-hub-c87-setup-exe` (artifact ID `16753038030`; PR #168 head `38a3722f14cc870457e220eab757cec834a2dc47`) and reports that Kandoo still does not launch after installation. Treat this as a real user-machine launch failure; the candidate is NOT accepted and must NOT be recommended as a working release.
+
+### Correction to earlier confidence
+- Installer smoke job `151657195149` was green, but inspection of its script/log shows a false-positive gap: the first MAUI check starts `Kandoo.App.exe` and accepts the process remaining alive after 15 seconds (`SMOKE_MAUI_PASS`) without checking that a visible desktop window/usable UI was created.
+- The later M-025 checks verify Hub `/health` (HTTP 200), Hub shutdown/reopen and same-port behavior. They do not prove the user can see or interact with the app window.
+- Therefore previous wording that the installer smoke proved the app launched was too strong. The smoke proves installer/layout/data-folder/Hub health and process survival only. User's report overrides this incomplete CI proxy.
+
+### PR scope / isolation facts
+- PR #168 changes only `src/Kandoo.App/CustomersPage.xaml.cs` and `tests/Kandoo.App.Tests/PO01ThemeGateCustomersTests.cs`. No installer/startup/bootstrap source file is changed in this PR. Do not assume PO-06 layout code is the root cause; investigate packaging/entrypoint/startup and exact installed logs first.
+- Do not merge PR #168, do not call this Setup a successful candidate, and do not start another mission until the launch regression is diagnosed and a corrected exact-head installer passes a stronger visible-window smoke and PO confirmation.
+- Preserve the PO-06 changes and all completed Cloud work. No broad revert or unrelated rewrite.
+
+### Next diagnostic actions
+1. Reproduce the same candidate install on a clean Windows runner and assert an actual visible top-level window for `Kandoo.App.exe` (not merely process existence or Hub health); capture process exit code, HWND/window title, stdout/stderr, app logs, Hub logs, and Windows Application event errors.
+2. Compare installed payload and launch shortcut/command against the last user-confirmed working installer; verify exact artifact provenance and entrypoint.
+3. Obtain the user's observed symptom (no window/no response vs an error dialog) and relevant local app logs before changing production code.
+4. Add a hard CI gate that fails if the app process stays alive but no visible usable window is created within a bounded interval; keep Hub checks separate.
+5. Update this handoff with the diagnosis, minimal fix, exact-head CI evidence, new installer artifact + SHA, and PO retest result.
