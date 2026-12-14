@@ -60,3 +60,13 @@
 
 - آخرین head پس از افزودن تست‌های regression مالکیت Hub: `d05e0607cfc4f34e15483bfdf585279b63912665`.
 - آخرین CI مربوط به این head در صف اجرا است؛ runهای 49276639231/49276649622 (CI) و 49276639225/49276649740 (Kandoo App) pending هستند. Run قبلی روی source تقریباً یکسان، Windows build و Ubuntu build/test و Hub publish smoke را با موفقیت گذرانده؛ Windows app/screenshots و Windows tests هنوز در حال اجرا هستند.
+
+## پیگیری نتیجه CI در 2026-12-14 — PR #167
+آخرین بررسی مستقیم GitHub:
+- PR #167 باز است، merged=false و mergeable=true؛ هیچ Merge انجام نشده.
+- head: `d05e0607cfc4f34e15483bfdf585279b63912665`.
+- CI run `49276639231`: موفق — Changed paths، Ubuntu build/test، design evidence، render design boards، Windows build، Windows tests و Hub publish/C-14/C-22 smokes.
+- همان CI هنوز در job `Windows app and screenshots` و گام `Capture Setup wizard screenshots light+dark (C-DESIGN M-016)` در حال اجراست. Installer smoke هنوز در فهرست jobهای اجراشده گزارش نشده؛ بنابراین نتیجه Setup/installer smoke نهایی نیست.
+- Kandoo App run `49276639225` روی همین SHA با موفقیت کامل شده است (App tests + Windows + Android).
+- اجرای جدیدتر Kandoo App run `49276649740` هنوز در حال اجراست؛ گام جاری `Build Android Release APK (C-59)`.
+- نتیجه فعلی: build و تست‌های Windows و Hub سبز هستند، اما تا پایان screenshots/installer smoke و بررسی artifactها، تحویل Setup.exe جدید و ادعای رفع کامل startup تأیید نمی‌شود.
