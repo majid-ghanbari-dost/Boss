@@ -249,3 +249,29 @@ PO clarified that the Windows app top-bar Back button is already fixed and worke
 6. PO-04 SmartScreen remains PO-owned.
 
 Current active assistant mission: **PO-06 root-cause investigation only**. No product code has been changed for this mission yet.
+
+
+## PO-06 customer detail panel — source audit checkpoint (2026-12-14)
+
+Reviewed current main after merged PRs #154 and #164, plus the canonical Customers design reference.
+
+### Existing Cloud work preserved
+- #154 is merged. It introduced a responsive stack below 1500px and theme-aware customer rows; its own validation explicitly left root-cause analysis/runtime UI evidence pending.
+- #164 is merged. It changed the detail column to 320px and added `MinimumWidthRequest=320`; it added a source-level regression assertion, not a rendered-window test.
+- Current `CustomersPage.xaml` and `.xaml.cs` contain both changes. No files or product code were modified in this investigation.
+
+### Findings
+- The current responsive handler uses `CustomersPage.Width` with a 1500px breakpoint, rather than the actual available width of `MasterDetailGrid`.
+- The page content is separately constrained by `MaximumWidthRequest=1080`, and the sidebar/padding consume additional horizontal space. Therefore the page-width breakpoint is only an indirect proxy for the width actually available to the table and detail card.
+- The canonical `docs/design/Customers.dc.html` reference shows the master list and detail card side-by-side at a 1280px preview, with a 380px minimum master region and a 280px minimum detail region. Current code instead stacks below 1500px. This is a responsive behavior mismatch, but by itself does not prove the reported clipping root cause.
+- Existing tests assert source strings/constant values. They do not measure rendered layout, clipping, horizontal overflow, or visibility at actual Windows window sizes.
+- PR #154's own body explicitly says root-cause analysis and runtime evidence remain pending. #164 does not close that evidence gap.
+
+### Technical conclusion
+The remaining gap is not a reason to rewrite #154/#164. The smallest safe next step is a focused responsive-layout correction that bases the decision on the measured available width of `MasterDetailGrid` (with the design's minimum widths), plus a Windows UI/layout regression at representative widths. Preserve the 320px detail minimum and existing theme/data behavior. Do not change data loading, selection, or the customer-detail content.
+
+### Current state
+- Source audit completed; root cause is not yet proven by runtime reproduction.
+- No product code changed; Cloud changes remain intact.
+- PO decision required before the focused layout patch/test is implemented.
+- Current assistant mission remains PO-06 until approved and verified, or explicitly deferred by PO.
