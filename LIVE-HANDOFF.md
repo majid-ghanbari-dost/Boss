@@ -1,7 +1,7 @@
 # LIVE HANDOFF — Kandoo Executive
 
 آخرین به‌روزرسانی: 2026-12-14
-وضعیت: Technical Challenge اولیه تکمیل شد؛ اصلاح کد در انتظار تأیید PO.
+وضعیت: اصلاح کد در PR #167 آماده بررسی؛ CI ویندوزی در حال اجرا؛ هنوز Merge یا تحویل Setup انجام نشده است.
 
 ## نقش‌ها و قواعد
 - PO: کاربر؛ اختیار نهایی تصمیم‌ها و تأیید Merge.
@@ -45,3 +45,15 @@
 - کاربر اعلام کرده نسخه Windows را قبلاً حذف کرده؛ تشخیص از روی کد و CI بدون نصب مجدد ادامه می‌یابد.
 - اولویت مطلق فعلی، رفع واقعی مشکل اجرای Windows App است.
 - کاربر مسئول SmartScreen است؛ از او برای بررسی SmartScreen درخواست نشود مگر خودش مطرح کند.
+
+## اجرای اصلاح Windows startup — PR #167
+- PO در 2026-12-14 اجرای patch و تست را صریحاً تأیید کرد.
+- شاخه تازه از آخرین main ساخته شد: `fix/windows-startup-diagnostics-visible-window-20261214`.
+- PR مستقل: https://github.com/majid-ghanbari-dost/Kandoo/pull/167
+- Head فعلی: `692a8fe02b47a065b3df677f54196377e2c148a2`; base main: `2ec36de35c1760b4ddf279d5ee753175600b09e3`; ahead 9 / behind 0.
+- تغییرات: اصلاح رقابت supervisorها (انتقال اصلاحات مرتبط PR #165 روی main جدید)، ثبت early-startup در `%LOCALAPPDATA%\Kandoo\logs\windows-startup.log`، instrumentation در WinUI/MAUI/WindowChrome و تبدیل smoke از process-alive نرم به تست سخت HWND قابل‌مشاهده در launch/relaunch.
+- تست‌های منبع برای ترتیب ثبت diagnostics و الزام visible-window اضافه شدند.
+- CI PR #167: run CI شماره `49276450128` و Kandoo App `49276450077` در وضعیت pending هنگام آخرین بررسی؛ نتیجه هنوز معلوم نیست.
+- PR #167 باز است، merged=false، mergeable=true. هیچ Merge انجام نشده است.
+- شرط موفقیت: Windows build/test/installer smoke سبز و annotations شامل `SMOKE_MAUI_WINDOW_PASS`, `M025_WINDOW_FIRST_LAUNCH_PASS`, `M025_WINDOW_REOPEN_PASS`.
+- اگر CI شکست خورد، failure را از job logs استخراج و همین PR را اصلاح می‌کنیم؛ Setup تازه فقط پس از موفقیت تست‌ها و تأیید نهایی PO تحویل می‌شود.
