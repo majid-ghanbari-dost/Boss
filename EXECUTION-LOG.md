@@ -374,3 +374,10 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Artifact `16788591778` ZIP SHA256 `258aaa72891a1027a36c8c183e87bc060aad67123980e7112d925713ea02ffbe`. ZIP contains only `Kandoo-Setup-x64.exe`, 92,576,123 bytes; extracted EXE SHA256 independently computed as `b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f`.
 - Published `main-latest` release EXE has the same 92,576,123-byte size and GitHub asset digest; version 1.1.0.1921 from `16bff50`. Release URL: https://github.com/majid-ghanbari-dost/Kandoo/releases/download/main-latest/Kandoo-Setup-x64.exe . Unsigned moving build.
 - PO PC acceptance pending; SmartScreen is PO-owned and untouched.
+
+## 2026-12-14 21:29 +03:30 — GitHub status audit
+- Verified product `main` HEAD `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`; code merge #169 is `16bff5090c58ef882304485cd7a1408420872de0`; two later commits only refresh `docs/STATUS.md`.
+- PR #169, main CI `49342147768`, Kandoo App `49342147506`, and installer smoke `151852858083` are successful. Visible HWND checks passed for normal launch, first launch and reopen; upgrade/uninstall passed. Published main-latest Setup artifact `16788591778`, EXE SHA-256 `b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f`. PO machine acceptance remains pending.
+- Eight open PRs compared with current main: #165 (10/35 ahead/behind, superseded by #169); #159 (11/39, prior PO-confirmed Back behavior; do not redo); #146 (1/66, M-031 guard; runtime journeys/screenshots absent); #143 (3/72); #141 (36/76); #129 (80/66); #127 (1/205, mergeable=false); #88 (16/222, draft and owner visual gate pending). No stale branch is safe for direct merge.
+- Issue #120 remains open for real customer-invoice light/dark audit; no current PR; old branch is 673 commits behind per last recorded issue evidence.
+- Next recommended Technical Challenge is #146 only after source/diff comparison against current main and current navigation contracts. Governance unchanged: no code/rebase/merge until written challenge and PO approval. SmartScreen remains PO-owned.
