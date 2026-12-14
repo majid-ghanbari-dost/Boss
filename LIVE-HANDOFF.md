@@ -702,3 +702,17 @@ Direct source inspection on product main e2e12025:
 
 ### Technical conclusion (not implementation authorization)
 A real revoke is feasible using the existing Hub operation transaction and replication outbox. The smallest safe scope is not merely calling Invoice.Revoke(): it must define and persist revocation metadata, expose an authenticated store-scoped API operation, project the new state, connect the UI, preserve the original snapshot, and test replay/conflict, duplicate revocation, cross-store isolation, offline/retry behavior, and replication. Refund and inventory restoration remain independent, unless PO explicitly changes that policy. No product files changed and no branch/PR was created.
+
+
+## 2026-12-15 — Invoice revocation implementation started (PO-approved)
+
+- PO explicitly approved the permanent policy and instructed implementation. Technical Challenge published: challenges/INVOICE-REVOCATION.md (commit 10413923d240ea67f07f0eb1b247185980f29a76).
+- Product branch: feature/invoice-revocation-audited, based directly on main e2e12025af62630efc6271611fc9bcc482ce0a45.
+- Draft PR #170 opened: https://github.com/majid-ghanbari-dost/Kandoo/pull/170. Current branch head f52bb14968efc40897a1d144247a61da1b7182b5; 8 files changed, 342 additions / 43 deletions at initial PR snapshot (branch has since received an additional retry-idempotency commit). Do not merge; PO review required.
+- Implemented: domain audit metadata (reason/time/device/operation), SQLite backward-compatible column migration and hydration, atomic Hub invoice.revoke operation, authenticated POST route, status/error mapping, invoice-list audit fields, UI reason prompt + confirmation + success-only Hub call, stable per-invoice operation ID for retry replay, and API integration test for audit persistence/replay/duplicate rejection/immutable snapshot/items/no inventory mutation/cross-store denial.
+- Important persistence safeguard: SaveInvoice no longer deletes/reinserts invoice_items for ISSUED/REVOKED/SUPERSEDED invoices; terminal transition updates status/audit columns only. Original issued payload/hash/display number/items remain unchanged.
+- Refund and stock return remain NOT_PERFORMED and separate operations. No payment/inventory mutation is implemented.
+- CI was observed queued/in progress on the initial PR head; latest branch head checks have not yet been confirmed. Do not mark implementation complete until CI is green and code review/static inspection is complete.
+- Next: inspect latest Actions results; fix compile/test failures; add missing coverage if needed; verify migration against an existing pre-revocation database; inspect replication outbox semantics; then move PR from draft only when ready. No merge without PO approval.
+
+**Status:** implementation in progress on PR #170; CI pending; no merge; Windows runtime acceptance still pending after a tested installer build.
