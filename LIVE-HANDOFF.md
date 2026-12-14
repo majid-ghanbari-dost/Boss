@@ -575,3 +575,28 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 ### Execution discipline
 - This addendum supersedes older queue statements in this file that still describe #159/#165/#167 as pending or put them ahead of PO-06.
 - Work one mission at a time; update LIVE-HANDOFF and EXECUTION-LOG at every meaningful checkpoint. Verify current GitHub state and exact-head evidence before claims. No code, PR merge, or scope change without the applicable PO approval.
+
+
+## 2026-12-14 — PO-06 runtime-evidence checkpoint (no reimplementation)
+
+### Verified current implementation
+- Product main is `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`; the PO-06 responsive-layout change is present in `src/Kandoo.App/CustomersPage.xaml.cs` (commit `4d64781c226478d5352d1c4a9a2d736e383009c4`, included in the merged #169 line of work).
+- PR #154 and PR #164 are already merged. Preserve their existing customer theme/layout work; do not recreate or port it again.
+- Current code measures `MasterDetailGrid.Width` and uses a 720px threshold (380px master + 320px detail + 20px gap), rather than using the outer page width.
+- Main CI run `49342147768`, Kandoo App run `49342147506`, and installer smoke job `151852858083` are SUCCESS. These establish build/CI/installer health, not customer-panel visual acceptance.
+
+### Evidence audit — customer detail panel is NOT runtime-accepted yet
+- Main run artifact `kandoo-design-evidence-app-screens` (ID `16786072500`) says only Setup light/dark were captured; Customers light/dark were explicitly skipped because the capture flow did not navigate to that page.
+- `kandoo-windows-screens-c96` (ID `16785977654`) contains only Setup.
+- `kandoo-customer-screens-c-and-cust` (ID `16786322013`) contains CustomerInvoices / CustomerInvoiceDetail and OTP screenshots, not the CustomersPage master/detail panel.
+- Therefore do not claim PO-06 complete based on these artifacts or source-pinned tests. No valid real-app screenshot of the customer detail panel has been found.
+
+### Next Cloud action — finish acceptance of existing work only
+1. Use the existing current-main build and existing customer page; do NOT reimplement PR #154/#164/#169 changes and do NOT start a product-code patch.
+2. Drive the real Windows app through its actual navigation to Customers. Use the existing synthetic-preview control only if live Hub data is unavailable, and label that data synthetic in evidence.
+3. Capture the selected-customer detail card in both light and dark themes at the supported minimum window size and one wider size. Record exact window/content dimensions, DPI, selected customer state, and whether the detail card, labels, and invoice rows are fully visible without clipping or horizontal overflow.
+4. Specifically validate the 720px breakpoint assumption: the customer table rows have fixed columns 130+130+120px, 32px horizontal padding and 24px column gaps (436px before the customer-name column). Confirm the master column really has enough width when the 720px side-by-side threshold is crossed; treat any mismatch as a finding, not permission to change product code.
+5. Attach the actual screenshot files plus a truthful manifest and exact tested commit. If the page cannot be reached through current automation, report the precise navigation/capture blocker and the smallest automation-only remedy. Do not substitute Setup screenshots, synthetic compositions, or source assertions.
+6. If a genuine product defect is demonstrated, stop at a focused Technical Challenge with reproduction and evidence; wait for PO approval before product code changes.
+
+**Status:** PO-06 remains ACTIVE — implementation preserved; runtime visual acceptance pending. This checkpoint supersedes any implication that the merged layout code alone closes the mission.
