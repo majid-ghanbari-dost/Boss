@@ -582,3 +582,12 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Product commit 45249534a3ce26d2f20cd3a36943145df5559fbd adds a regression assertion for FromInvoice/ToInvoice audit round-trip.
 - Latest expected product head 45249534a3ce26d2f20cd3a36943145df5559fbd; CI status for this head pending. Earlier head 62a0b348fbcdbb7852c6682fc4188696209e1e9b has been superseded. PR #170 remains draft/open/unmerged.
 - LIVE-HANDOFF appended in commit eba647bbf7d49f42c356f0d52faec586c1ae256a.
+
+
+## 2026-12-15 02:45 +03:30 — Latest-head CI milestone
+
+- Product head 45249534a3ce26d2f20cd3a36943145df5559fbd, PR #170 still draft/open/unmerged.
+- CI run 49415737357 exact-head results: Windows Build PASS; Linux Build and all chained Core/Cloud/Hub/Capture/Holoo tests PASS; design board render PASS; all-screen design evidence PASS. Windows Hub publish/C-14/C-22 smoke and Windows test jobs still running.
+- App workflow 49415737384 still installing MAUI workloads; app tests, self-contained Windows publish, Android debug/release builds not yet confirmed.
+- Review gap: no dedicated test yet found that opens a real pre-revocation SQLite database and proves all four new audit columns migrate without reset/data loss. Also need direct revocation authorization coverage; endpoint currently authenticates and binds store/session/device, but challenge does not name a role threshold. Do not silently impose an unapproved role policy.
+- LIVE-HANDOFF update commit f690929f54c12a0ff7d5a0a0d083798a21b3578b. Keep PR unmerged pending final CI and remaining acceptance checks.
