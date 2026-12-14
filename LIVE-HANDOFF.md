@@ -808,3 +808,10 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - CI run 49419056420 on the prior head 3844d7c was progressing through build/test jobs; its installer lane would have been skipped under the old path filter. New runs must confirm Changed paths reports installer=true and that the Windows app + Installer + Installer smoke jobs actually execute.
 - The earlier CI failures from head 4680e5a were diagnosed: misplaced MANAGER guard (fixed in 3df0cbdb37ca6e834419838e086cc909d1b46662) and non-committed migration test (fixed in 3844d7c8015b81166afa3367e31d50da29d1db50). Latest exact-head CI remains pending after the successive fixes.
 - Keep PR Draft and unmerged; PO approval is still required. SmartScreen remains PO-owned and excluded.
+
+## 2026-12-15 03:27 +03:30 — Installer lane trigger verified on latest PR head
+
+- Latest product head remains c00c89bd48d89be03c0663761f40c270574c1363; PR #170 remains Draft/open/unmerged.
+- Changed-path job 152115026757 completed SUCCESS on CI run 49419228108. Its actual log lists all 12 changed files, including src/Kandoo.Hub, and confirms `CI_FLAGS build=true installer=true`. This verifies the path-filter correction: the Windows app + real Inno Setup installer + installer smoke lanes will now run for the Hub revocation change.
+- Downstream jobs Build (Windows), Build/test (Linux), design render and design evidence are queued. Latest App workflow 49419235597 is still pending with no jobs. No latest-head test verdict yet.
+- Keep polling exact-head runs. Do not mark the feature complete until the manager/operator tests, legacy migration, full test chains, Windows installer build and installer smoke are green. No merge without PO approval.
