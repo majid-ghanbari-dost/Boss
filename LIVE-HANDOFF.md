@@ -734,3 +734,11 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Fixed by adding a short transaction-backed public inventory-ledger read accessor to SqliteHubStore for integrity assertions, and updating the accounting fixture to call the audited Revoke(reason, device, operationId, timestamp) contract.
 - Latest PR head is 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08. New CI runs 49413408914/49413412500/49413412627 are queued or in progress; latest result not yet known. Older failed run is superseded and must not be used as current verdict.
 - PR #170 remains draft and unmerged. Continue until latest-head Build + Core/Hub/App tests pass.
+
+
+## 2026-12-15 02:31 +03:30 — Restore regression found and corrected on PR #170
+
+- Verified PR #170 head 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08 and CI run 49413412500. Windows Build passed; Linux and Windows test jobs both failed in the pre-existing cloud restore round-trip test C12_PopulatedHubCloudExportFreshHubRoundTripPreservesHashAndContinuesAtNextSequence with RESTORED expected / CONSISTENCY_MISMATCH actual. Core tests passed (150/150); Cloud tests passed 58/59. Hub tests were skipped after Cloud failure. Windows app build reached screenshot capture; a separate App workflow was still in progress.
+- Root cause isolated in the PR change: SaveInvoice had been changed to skip all invoice_items writes for terminal invoices to protect issued rows. Restore imports terminal ISSUED invoices into a fresh database through the same SaveInvoice method, so their item rows were never inserted; the restore state hash then mismatched.
+- Fixed on product branch in commit 62a0b348fbcdbb7852c6682fc4188696209e1e9b: terminal invoice items are now inserted once when restoring into a fresh DB (no existing item rows), while already-present terminal rows remain immutable on subsequent status/audit updates. Non-terminal invoices retain the previous replace behavior.
+- This is a genuine regression fix, not a test suppression. Awaiting CI on the new head; do not mark complete until C12, Hub, App, Windows build/publish and remaining checks are green. PR #170 remains draft and unmerged; no PO merge approval has been requested or assumed.
