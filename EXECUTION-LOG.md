@@ -224,3 +224,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - The responsive layout now uses `MasterDetailGrid.Width`; the side-by-side threshold is 720px (380 master + 320 detail + 20 gap). Side-by-side uses fixed 320px detail width; narrow layout stacks.
 - Preserved merged #154/#164 changes and all unrelated customer logic. No merge performed.
 - CI runs queued: `49286985861` (CI), `49286985870` (Kandoo App). Visual Windows layout evidence still pending; exact-head runs/artifacts must be reviewed before closing the mission.
+
+
+## PO-06 regression-gate correction — 2026-12-14
+
+- First app workflow run on the initial #168 head failed in the pre-existing source-pinned test `PO01ThemeGateCustomersTests.CustomersPage_PO06_DetailCardIsStackedUnlessTheWindowIsWide`: it expected `SideBySideMinWidth = 1500` and `Width < SideBySideMinWidth`. 605 tests passed, 1 failed.
+- Kept the test (did not remove it) and updated its PO-06 assertions to require measured `MasterDetailGrid.Width`, the 380px/320px/20px layout minimums, and the grid size-change handler.
+- Restored `PO01CustomerDetailLayoutTests.cs` to its original state; the pre-existing XAML 320px minimum-width test remains.
+- New branch head: `38a3722f14cc870457e220eab757cec834a2dc47`; still based on main `2ec36de35c1760b4ddf279d5ee753175600b09e3`; exact diff remains two files.
+- Updated exact-head runs pending: CI `49287658841` / `49287647394`; Kandoo App `49287659014` / `49287647354`. Older failed run `49286985870` is superseded.
+- PO-06 remains active until latest checks and installer evidence are reviewed. Runtime visual capture of CustomersPage still needs verification; do not claim visual acceptance from source tests or design-board renders alone.
