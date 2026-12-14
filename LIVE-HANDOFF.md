@@ -70,3 +70,6 @@
 - Kandoo App run `49276639225` روی همین SHA با موفقیت کامل شده است (App tests + Windows + Android).
 - اجرای جدیدتر Kandoo App run `49276649740` هنوز در حال اجراست؛ گام جاری `Build Android Release APK (C-59)`.
 - نتیجه فعلی: build و تست‌های Windows و Hub سبز هستند، اما تا پایان screenshots/installer smoke و بررسی artifactها، تحویل Setup.exe جدید و ادعای رفع کامل startup تأیید نمی‌شود.
+
+- به‌روزرسانی بعدی 2026-12-14: CI هنوز in_progress است؛ job Windows app/screenshots از capture تصویر Setup wizard به capture تصاویر App screens light+dark (M-017) رسیده است. این نشان می‌دهد workflow پیش رفته، ولی installer-smoke job هنوز آغاز/گزارش نشده است.
+- Kandoo App run 49276649740 همچنان در مرحله Build Android Release APK است؛ اجرای قبلی 49276639225 برای همان SHA با success کامل شده.
