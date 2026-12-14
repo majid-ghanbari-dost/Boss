@@ -314,3 +314,20 @@ Latest code head remains `38a3722f14cc870457e220eab757cec834a2dc47`.
 - The previous exact-head app test failure was specifically the stale PO-06 assertion and has been corrected on the current head; the new run must confirm it.
 - PR #168 remains open, unmerged, and mergeable. No merge or release action has been taken.
 - Do not close PO-06 or start the next mission until the latest head's checks finish and the customer-directory runtime layout evidence is reviewed. Design-board renders are not runtime proof.
+
+
+## PO-06 exact-head validation checkpoint — 2026-12-14
+
+Current PR head: `38a3722f14cc870457e220eab757cec834a2dc47`.
+
+### Exact-head evidence
+- Kandoo App workflow `49287659014`: **success**. App tests `605/605` passed; self-contained Windows app publish succeeded; Android Debug and Release APK builds succeeded; branch release-publish rehearsal passed (`PUBLISH_REHEARSAL_OK`).
+- Windows app artifact: `kandoo-app-c50-win-x64`, artifact ID `16751474740`, SHA256 `f4dc1e3726866017f7b2fb0db32125cf5df7d33ab4776f9727b8032b28d7db81`.
+- Android Debug artifact ID `16751546546`; Android Release APK + certificate artifact ID `16751891296`.
+- CI run `49287647394`: Linux build/tests, Windows solution build, design board rendering, all-screen design evidence, Hub publish and C-14/C-22 smokes, and Windows test job all succeeded. Windows test job reports Core 150/150, Cloud 59/59, Hub 154/154, Capture 24/24, HolooConnector 64/64 (451/451 total).
+- Remaining CI job: Windows app/screenshots job `151649101342` is still in the advisory window-chrome capture step; Setup captures, app-screen capture and upload, then installer job should follow.
+- Current app screenshot scripts explicitly do not navigate to CustomersPage; they only retain distinct frames and therefore cannot be treated as PO-06 runtime layout proof. No customer-directory screenshot is yet proven.
+- No installer artifact or installer-smoke result has yet been confirmed for this exact head.
+
+### Acceptance state
+Code + unit/source tests + Windows/Android builds are green. PO-06 is not fully closed until the exact-head Windows app/installer jobs complete and the customer-directory layout is visually checked in the resulting candidate. PR #168 remains open/unmerged. Do not start the next mission or merge without PO's explicit approval.
