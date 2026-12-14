@@ -193,3 +193,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 ### Current checkpoint
 - PO confirmed PR #167 installer installs and Kandoo launches successfully on the PO's desktop.
 - Task 1 is active; no new product code has been changed by this checkpoint.
+
+
+## PO correction and mission reclassification — 2026-12-14
+
+- PO explicitly confirmed that the Windows app top-bar Back button works correctly in the candidate installer they downloaded and installed. #159 is therefore removed from the assistant's active queue; no rebase, code changes, extra retest request, or merge action will be performed on #159 unless PO reports a new regression.
+- #165's Hub-supervisor ownership change was carried into #167. #165 is treated as superseded/duplicate, not an independent assistant task.
+- #167 passed the recorded CI visible-window/installer checks and PO confirmed successful install and launch. It is Cloud-completed work awaiting PO's merge/release decision; the assistant will not rewrite or merge it.
+- PO's clarified execution rule: preserve all completed Cloud work; work only on unfinished or near-complete missions; inspect current implementation/evidence before editing; make minimal additive changes; avoid duplicate work or discarding Cloud changes.
+- Sequential queue reset: current assistant mission is PO-06 customer-detail-panel root-cause investigation (investigation only; no code change until a focused technical challenge and PO approval). Subsequent candidates: remaining PO-01 contrast, PO-12 terminology, PO-10 end-to-end dropdown acceptance, PO-09 session-expiry validation, then remaining runtime acceptance and Android artifact validation.
+- PO-04 SmartScreen remains PO-owned. No PR merge without explicit PO approval.
