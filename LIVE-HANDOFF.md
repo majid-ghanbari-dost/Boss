@@ -688,3 +688,17 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - This checkpoint supersedes older statements that PO-06 remains active and updates the recorded product main baseline from 5dc49c0 to e2e12025.
 
 **Current status:** main e2e12025; #169 delivery/startup closed; PO-06/PO-01 closed; PO-12 implementation gate pending; invoice-revocation policy awaiting explicit PO approval.
+
+## 2026-12-15 — Invoice revocation architecture inspection (current main; read-only)
+
+Direct source inspection on product main e2e12025:
+- Core aggregate already exposes Invoice.Revoke(), but it only checks Status == Issued and sets Status = Revoked. It does not accept or persist a reason, actor, timestamp, or operation attribution.
+- HubOperationService.ExecuteDomain currently supports invoice.draft_create, invoice.item_add, invoice.issue, and invoice.cancel. There is no invoice.revoke operation. The existing Cancel() requires an active owned draft lock, retires the draft, releases the lock, and is therefore strictly pre-issue cancellation.
+- HubInvoiceApiEndpoints maps draft/item/issue endpoints; no issued-invoice revoke endpoint is currently mapped.
+- IHubTransaction already supports GetInvoice/SaveInvoice; IHubStore.Execute is documented and implemented as the durable idempotency/atomicity boundary: it validates store/device/operation identity, checks replay/conflict, runs the domain callback, appends the operation record and replication outbox entry, then commits in one SQLite transaction. This is the natural existing seam for a new invoice.revoke operation, subject to verifying authorization and replication contracts.
+- Invoice projection includes status, issued payload and issued_content_sha256; the aggregate method does not alter the issued snapshot or hash. A revoke operation should preserve and test that invariant.
+- Current API tests cover issue replay and immutable issued snapshot/items; no revoke API/idempotency/audit tests were found in the inspected ApiFirstInvoiceTests and InvoiceTests.
+- Existing D10 frozen rules support a separate terminal transition, immutable issued content, append-only inventory, store-scoped idempotency, and device attribution. No need to invent a new persistence architecture, but audit metadata and API/UI wiring are missing.
+
+### Technical conclusion (not implementation authorization)
+A real revoke is feasible using the existing Hub operation transaction and replication outbox. The smallest safe scope is not merely calling Invoice.Revoke(): it must define and persist revocation metadata, expose an authenticated store-scoped API operation, project the new state, connect the UI, preserve the original snapshot, and test replay/conflict, duplicate revocation, cross-store isolation, offline/retry behavior, and replication. Refund and inventory restoration remain independent, unless PO explicitly changes that policy. No product files changed and no branch/PR was created.
