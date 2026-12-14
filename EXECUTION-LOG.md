@@ -244,3 +244,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Prior failure on head `5afadcf...` was a stale source-pinned test expecting the old 1500px outer-page breakpoint; corrected in existing test gate on current head. Await exact-head rerun.
 - PR #168 open, unmerged, mergeable. No merge performed.
 - PO-06 remains active; do not begin the next mission until exact-head checks and customer-directory runtime layout evidence are reviewed.
+
+
+## PO-06 exact-head validation checkpoint — 2026-12-14
+
+- Current PR #168 head: `38a3722f14cc870457e220eab757cec834a2dc47`.
+- Kandoo App run `49287659014` succeeded: app tests `605/605`; Windows self-contained app artifact built/uploaded (ID `16751474740`, SHA256 `f4dc1e3726866017f7b2fb0db32125cf5df7d33ab4776f9727b8032b28d7db81)); Android Debug artifact ID `16751546546`; Android Release APK+certificate artifact ID `16751891296`; branch release rehearsal passed.
+- CI run `49287647394`: Linux build/tests, Windows solution build, design rendering/evidence, Hub publish and C-14/C-22 smokes, and Windows test job passed. Windows test suite counts: Core 150, Cloud 59, Hub 154, Capture 24, HolooConnector 64 — all passed (451 total).
+- Windows app/screenshots job `151649101342` remains in window-chrome capture step. Installer job/artifact not yet confirmed.
+- Existing app screen capture script expressly does not navigate the app and deletes identical frames; therefore it cannot prove the CustomersPage layout. PO-06 visual runtime check remains outstanding.
+- No merge performed; PR #168 open. Mission remains active until Windows app/installer jobs complete and the customer panel's runtime layout is verified. Do not begin the next mission.
