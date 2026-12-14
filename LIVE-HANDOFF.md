@@ -770,3 +770,14 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Product commit 3383a7eca43a6e026a3ffc9c08365106e23edf6c adds an old-schema migration test; commit 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d3 strengthens it to migrate an existing ISSUED invoice and assert display number, issued payload/hash, status and legacy row survive while all four audit columns are added.
 - These commits supersede the earlier green Linux test result; latest-head CI must run again. Prior run 49415737357 had Windows Build, Linux build/test chain, and design evidence all green, while Windows Hub smoke/test jobs remained in progress. App workflow 49415737384 remained at MAUI workload installation.
 - Latest expected product head 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d. PR #170 remains draft/open/unmerged. Re-run all CI and inspect failures before calling this done.
+
+
+## 2026-12-15 03:02 +03:30 — PR #170 latest-head CI and Windows evidence checkpoint
+
+- Product PR #170 remains OPEN, DRAFT, unmerged; exact head verified as `4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d3` (25 commits; 11 files changed). No merge was performed or requested.
+- CI run `49417523142` targets that exact head and is currently `pending`; GitHub returned no jobs yet. Its head SHA matches the PR head.
+- App workflow run `49417514350` targets the same exact head and has a single job `App tests + Windows + Android` currently `in_progress`; no final conclusion yet.
+- Prior exact-head run `49415737357` has now completed Windows Build SUCCESS, Linux Build + Core/Cloud/Hub/Capture/Holoo test chain SUCCESS, design board render SUCCESS, all-screen design evidence SUCCESS, Hub publish/C-14/C-22 smoke SUCCESS, and Windows tests SUCCESS. Its Windows app/screenshots job is still in progress at step 11 (capture window-chrome screens); later screenshot/upload and Windows app publish steps are pending. This run predates the final manager-authorization and strengthened legacy migration test commits, so it is supporting evidence only, not the latest-head verdict.
+- Prior App workflow run `49415737384` completed SUCCESS for its combined App tests + Windows + Android job, but it too predates the latest commits and is not the final exact-head verdict.
+- Current implementation scope remains audited issued-invoice revocation, MANAGER+ authorization, replay/idempotency, immutable issued content, backup/restore audit preservation, legacy SQLite migration, and explicit no-refund/no-inventory-return behavior.
+- Next actions: poll latest-head CI and App workflow; finish/inspect Windows screenshots and publish artifacts; fix any failures; then verify the actual Windows installer pipeline and update this handoff again. PR stays draft and unmerged pending PO review. SmartScreen remains PO-owned and excluded.
