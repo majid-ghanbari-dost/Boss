@@ -145,3 +145,53 @@
 
 ### CI follow-up
 - The second CI run `49276649622` on the same PR #167 head has now completed with `conclusion=success` (in addition to successful run `49276639231` and Kandoo App run `49276649740`).
+
+
+## GitHub PR inventory / reclassification — 2026-12-14
+
+Direct GitHub API review confirms the following additional work already landed after the earlier PO estimate:
+
+### Merged implementation PRs (code landed; runtime acceptance still separate)
+- #155 PO-07 group popover placement — merged; PR explicitly says runtime RTL placement/screenshots still pending.
+- #158 PO-10 stale group selection reset — merged; code clears committed selection when a new non-empty search query is typed.
+- #160 native backup folder picker Windows + Android — merged; includes Android SAF persisted URI grant.
+- #161 dynamic light/dark theme resolution — merged; fixes helper to use KandooTheme.Current() rather than OS RequestedTheme.
+- #162 PO-07 group/subgroup popovers anchored to their triggering fields — merged; addresses fixed RTL offsets.
+- #163 PO-09 owner-session renewal + retry-on-401 — merged; addresses missing HTTP client integration, proactively renews and retries owner requests once.
+- #164 customer detail card clipping — merged; fixed-width 320px detail column and minimum width.
+- #166 settings safe Persian error copy — merged; removes raw exception.Message from user-facing Settings error states.
+
+### Earlier merged PRs confirmed
+- #148 PO-09 base owner-session renewal.
+- #149 PO-02/03 direct navigation and top-bar placement.
+- #150 PO-01 products contrast.
+- #151 PO-01/08/12 devices theme, guide, and wording.
+- #152 PO-01/05 setup wizard theme and backup-folder picker.
+- #153 PO-01 accounting theme.
+- #154 PO-01/06 customer theme and responsive fallback.
+
+### Not merged / open / superseded
+- #156 and #157 are closed but unmerged stacked drafts; do not treat them as landed. Their relevant behavior was superseded/rebased into #158 and other follow-ups.
+- #159 remains OPEN: Windows native back-tab visibility after page re-presentation; its own description requires exact-head Windows navigation journey evidence.
+- #165 remains OPEN: proof-bearing Hub supervisor ownership transfer. Its startup behavior was ported into #167; do not merge both blindly. Reconcile #165 against #167 and current main before any merge decision.
+- #167 remains OPEN: startup diagnostics + hard visible-window smoke; PO has now installed and launched its Setup successfully. Merge remains PO-gated.
+
+### Updated acceptance matrix
+- PO-01: partially implemented across #150–154 and #161; the remaining screen list from PO (product edit, invoices, settings, receivables, returns, review queue, home, customers) still needs screen-by-screen contrast audit and actual UI evidence. Settings copy also improved in #166.
+- PO-02/03: implementation merged in #149; PO runtime acceptance remains.
+- PO-05: implementation merged in #152 and generalized to Windows+Android in #160; PO runtime acceptance remains.
+- PO-06: two merged layout mitigations (#154 and #164). PR #154 states root-cause analysis was still pending; #164 changes column sizing. Do not mark root cause resolved without reproducing/validating at target widths.
+- PO-07: implementation merged in #155/#162; runtime RTL placement acceptance remains.
+- PO-08: devices guide merged in #151; runtime acceptance remains.
+- PO-09: implementation substantially strengthened by #148/#163; the requested real 60-minute/session-expiry validation remains outstanding.
+- PO-10: searchable cascading dropdown implementation is present from #155 and stale-selection fix #158; runtime test still required for typed search, scroll, long lists, selection, editing and deletion. PR #156 was not merged.
+- PO-12: wording improvements landed in #151 and #166, but a full nine-page user-visible terminology audit remains outstanding.
+- PO-04 SmartScreen remains PO-owned.
+- PO-11 mission/history remains recorded.
+
+### Next execution order
+1. Reconcile open startup PR #165 against #167; keep PO merge gate.
+2. Resolve/verify open Windows navigation/back-tab PR #159 with exact-head journey evidence.
+3. Run targeted screen audit for remaining PO-01 contrast and PO-12 terminology; patch only demonstrated gaps.
+4. Prepare reproducible runtime acceptance scripts/checklists for PO-05/07/08/09/10 and PO-02/03.
+5. Verify Android app/artifact and create final artifact manifest/checksums only against an approved release commit.
