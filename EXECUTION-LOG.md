@@ -12,3 +12,14 @@
 - نتیجه: Hub supervisor race در PR #165 واقعی است؛ اما startup واقعی WinUI و قابل‌مشاهده بودن پنجره هنوز تست نشده. ثبت crash handler نیز بعد از بخشی از startup انجام می‌شود.
 - پیشنهاد فنی: branch تازه از main، انتقال اصلاح ownership، early-startup diagnostics و smoke test برای process + HWND visible + crash evidence، سپس Setup.exe تازه و manifest/SHA.
 - هیچ کدی تغییر نکرده و هیچ PR ادغام نشده؛ اجرای patch منتظر تأیید PO است.
+
+## 2026-12-14 — اجرای patch تأییدشده برای Windows startup
+- PO اجرای patch و تست‌ها را تأیید کرد.
+- شاخه تازه از main ایجاد شد: `fix/windows-startup-diagnostics-visible-window-20261214`.
+- PR #167 ایجاد شد: https://github.com/majid-ghanbari-dost/Kandoo/pull/167
+- تغییرات 8 فایل: App.xaml.cs، HubRuntime.cs، SetupWizardPage.xaml.cs، Program.cs، MauiProgram.cs، WindowsStartupDiagnostics.cs جدید، تست WindowsStartupDiagnosticsTests.cs جدید و CI workflow.
+- Smoke قبلی فقط process alive را PASS می‌کرد؛ اکنون Win32 EnumWindows/GetWindowThreadProcessId/IsWindowVisible را به کار می‌گیرد و پنجره قابل‌مشاهده را در launch، first launch و reopen assert می‌کند.
+- early startup logs از Program.Main تا WinUI/MAUI/window chrome ثبت می‌شوند.
+- آخرین head: `692a8fe02b47a065b3df677f54196377e2c148a2`.
+- CI runs: 49276450128 (CI) و 49276450077 (Kandoo App)، pending در زمان ثبت.
+- هنوز هیچ Merge، Release یا ادعای رفع قطعی نشده است؛ نتیجه Windows installer smoke معیار بعدی است.
