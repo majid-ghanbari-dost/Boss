@@ -294,3 +294,12 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Re-inspected installer smoke job `151657195149`: MAUI check only accepts process survival after 15 seconds; it does not assert visible HWND/window or usable UI. M-025 checks Hub /health HTTP 200 and Hub close/reopen, not UI visibility. Thus green smoke was insufficient and prior statement that it proved app launch was overstated. User report is authoritative; candidate is not accepted.
 - PR #168 changes only CustomersPage.xaml.cs and PO01ThemeGateCustomersTests.cs; no startup/installer bootstrap source is changed. Do not assume PO-06 code is causal; inspect packaging/entrypoint and local logs.
 - No merge, no broad revert, no next mission. Preserve PO-06 work. Next: reproduce on clean Windows, compare exact installed payload/shortcut to last user-confirmed working version, collect local symptom/logs, add visible-window hard gate, then rebuild and ask PO to retest.
+
+
+## 2026-12-14 — PO no-window symptom and startup source audit
+- PO clarified: after clicking Kandoo, nothing happens—no window and no error dialog. Process state remains unknown.
+- Tested artifact identity: PR #168 head `38a3722f14cc870457e220eab757cec834a2dc47`, artifact `16753038030`, Setup.exe SHA-256 `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6`. Do not ask PO to reinstall this same file.
+- Read exact-head `Program.cs`, `App.xaml.cs`, `MauiProgram.cs`, `Kandoo.App.csproj`, and `HubRuntime.cs`. Custom Windows entry point calls `Microsoft.UI.Xaml.Application.Start`; `App.xaml.cs` synchronously starts Hub (15-second budget) before `InitializeComponent()` and root-page setup. Both are investigation points, not yet proven causes.
+- Installer smoke's MAUI launch check is SOFT and only checks that process survives 15 seconds. The M-025 checks validate Hub HTTP health/reopen, not visible HWND. Shortcut check validates existence/target only; it does not activate the shortcut or verify window creation.
+- This confirms CI's previous green result did not establish that the user's desktop window would appear. No root cause established; no product code changed; no merge or broad revert.
+- Next: inspect installer shortcut/publish definition, locate early crash-report implementation, instrument startup from Program.Main onward, and add interactive Windows visible-window hard gate. Preserve PR #168 customer-layout changes and all Cloud-completed work. SmartScreen remains PO-owned.
