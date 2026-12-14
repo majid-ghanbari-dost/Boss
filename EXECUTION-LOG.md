@@ -23,3 +23,6 @@
 - آخرین head: `692a8fe02b47a065b3df677f54196377e2c148a2`.
 - CI runs: 49276450128 (CI) و 49276450077 (Kandoo App)، pending در زمان ثبت.
 - هنوز هیچ Merge، Release یا ادعای رفع قطعی نشده است؛ نتیجه Windows installer smoke معیار بعدی است.
+
+- پیگیری CI: run `49276381479`، job `Build (windows-latest)` با موفقیت تکمیل شد. Windows tests و Hub/installer smoke در زمان بررسی در حال اجرا بودند. این run روی SHA `8d1aa71466ed8d0c6af4c18c2ff8b40f89b4b056` بود؛ head جدیدتر `d05e0607...` هنوز CI pending دارد.
+- تست‌های مستقل ownership از PR #165 نیز به branch #167 منتقل و به‌صورت `M025HubSetupOwnershipTests.cs` اضافه شدند.
