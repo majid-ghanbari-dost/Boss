@@ -366,3 +366,11 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Main CI `49342147768`: all jobs through Windows app/screenshots and Installer build completed SUCCESS; only Installer smoke job `151852858083` remains IN_PROGRESS at `Install and smoke-test the installer (C-87-fix-12)`. No failure reported. Smoke log endpoint is not yet available while the step is running.
 - Main Setup artifact ID `16788591778` (`kandoo-hub-c87-setup-exe`) is present; archive size 92,097,857 bytes; archive digest `sha256:258aaa72891a1027a36c8c183e87bc060aad67123980e7112d925713ea02ffbe`. This is the ZIP artifact digest, not the inner Setup.exe SHA-256. Do not send as verified installer hash until extracted and checked.
 - Next: wait for installer smoke completion and verify visible HWND/first launch/reopen markers, download the main artifact, inspect manifest and compute the exact Setup.exe SHA-256, then provide the PO the verified installer link. Do not mark user-PC acceptance before PO's own test.
+
+
+## 2026-12-14 17:52 UTC — Verified main Setup delivery
+- Main CI `49342147768` and Kandoo App `49342147506` on merge commit `16bff5090c58ef882304485cd7a1408420872de0`: SUCCESS.
+- Installer smoke job `151852858083`: SUCCESS. Log evidence: visible HWND `393608`; first launch HWND `328086`; reopen HWND `393566`; Hub health 200 and same port on reopen; upgrade PASS; uninstall PASS; `SMOKE_ALL_HARD_CHECKS_PASSED`.
+- Artifact `16788591778` ZIP SHA256 `258aaa72891a1027a36c8c183e87bc060aad67123980e7112d925713ea02ffbe`. ZIP contains only `Kandoo-Setup-x64.exe`, 92,576,123 bytes; extracted EXE SHA256 independently computed as `b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f`.
+- Published `main-latest` release EXE has the same 92,576,123-byte size and GitHub asset digest; version 1.1.0.1921 from `16bff50`. Release URL: https://github.com/majid-ghanbari-dost/Kandoo/releases/download/main-latest/Kandoo-Setup-x64.exe . Unsigned moving build.
+- PO PC acceptance pending; SmartScreen is PO-owned and untouched.
