@@ -106,3 +106,42 @@
 
 - تکمیل بررسی artifact شواهد: `kandoo-install-smoke` (ID `16747993721`) نیز دانلود و بازبینی شد؛ ZIP شامل `smoke-outcome.txt` با متن دقیق `Installer smoke (C-95 layout): all hard checks passed` و لاگ واقعی Inno Setup است. لاگ Setup مسیر `Kandoo-Setup-x64.exe` در CI را تأیید می‌کند.
 - CI اجرای دوم `49276649622` هنوز فقط Windows tests و Windows app/screenshots را در حال اجرا نشان می‌دهد؛ run کامل و موفق `49276639231` همچنان مرجع اصلی evidence برای installer smoke است.
+
+
+## PO local installer test + remaining acceptance scope — 2026-12-14
+
+### Local PO test result
+- PO confirmed that the Windows installer downloaded from the GitHub Actions artifact, installed successfully, and the Kandoo application launched successfully on the PO's desktop.
+- This is the first successful PO-side install-and-launch confirmation for the PR #167 candidate.
+- The previous ChatGPT sandbox attachment links did not trigger a download in the desktop browser. GitHub Actions artifact link worked: the browser directly downloaded the ZIP; no page navigation was expected. PO extracted the ZIP and ran `Kandoo-Setup-x64.exe`.
+- Installer identity remains: CI run `49276639231`, artifact `16748388295`, PR #167 head `d05e0607cfc4f34e15483bfdf585279b63912665`, EXE SHA-256 `61234151bddb9ff7bcc450c0619d834f05ce5b96a89dc0a2e437187a19ba8462`.
+- PR #167 remains open and unmerged. No release or merge is authorized by this test result alone.
+
+### Remaining acceptance scope (PO-provided assessment; still requires evidence)
+**Not complete / needs further work or real acceptance:**
+- PO-01: finish contrast/accessibility corrections on remaining screens: product edit, invoices, settings, receivables, returns, review queue, home, and customer screens.
+- PO-06: identify and fix the root cause of the customer panel rendering only partially; current mitigation is temporary.
+- PO-09: perform real session-renewal/401 validation, including a 60-minute test.
+- PO-10: exercise cascading group/subgroup controls end-to-end: typed search, scrolling, selection, editing, and deletion.
+- PO-12: inspect all screens and remove inappropriate technical terms shown to users (HUB/هاب, port, URL).
+
+**Implemented but not yet PO-accepted in real UI:**
+- PO-02 direct navigation between tabs.
+- PO-03 back/theme control placement.
+- PO-05 backup destination selection.
+- PO-07 create group/subgroup dialog placement.
+- PO-08 devices-page guidance.
+
+**Out of Cloud scope / already recorded separately:**
+- PO-04 Windows SmartScreen remains PO-owned.
+- PO-11 mission/history tracking is recorded in the handoff and execution records.
+
+### Remaining joint delivery checks
+1. Complete real UI acceptance across all pages in light and dark themes.
+2. Verify PO-09 session renewal/401 behavior and PO-10 group/subgroup behavior.
+3. Review Android build/app behavior on a real target device or supported emulator; existing CI success is not a substitute for full PO acceptance.
+4. Record final SHA-256 for the approved Windows Setup and Android APK artifacts, and publish a manifest tied to the exact release commit.
+5. Keep PR #167 unmerged until the PO approves the merge gate. SmartScreen is excluded from this workstream.
+
+### CI follow-up
+- The second CI run `49276649622` on the same PR #167 head has now completed with `conclusion=success` (in addition to successful run `49276639231` and Kandoo App run `49276649740`).
