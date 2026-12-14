@@ -39,3 +39,6 @@
 - Kandoo App run 49276639225 روی head d05e0607 با conclusion=success (App tests + Windows + Android).
 - اجرای جدیدتر 49276649740 هنوز در مرحله Build Android Release APK است.
 - PR همچنان باز و merge نشده است. هیچ ادعای رفع کامل یا Setup نهایی صادر نشده.
+
+- پیگیری مجدد: Windows app/screenshots اکنون در مرحله Capture app screens light+dark (M-017) است؛ هنوز installer-smoke job در حال اجرا نیست/نتیجه‌ای ندارد.
+- Kandoo App run 49276649740 در Build Android Release APK؛ run 49276639225 همان head قبلاً success شده است.
