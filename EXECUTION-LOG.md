@@ -559,3 +559,10 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - App uses stable per-invoice operation ID for retry replay after lost response.
 - CI for latest head queued/pending at checkpoint (run 49413261135); no green result yet. PR #170 remains draft/unmerged.
 - LIVE-HANDOFF updated in commit ebcf6298f40c02982dbabda91da44a65eb160bb3.
+
+## 2026-12-15 02:24 +03:30 — CI compile feedback addressed
+
+- Initial Windows Build job (run 49413047846, old head 5d888f3) exposed three compile errors: missing SqliteHubStore.GetInventoryEvents test accessor and stale no-argument Invoice.Revoke call in ManagementAccountingTests.
+- Added transaction-backed inventory ledger read accessor and updated the accounting test to use audited revoke metadata.
+- Latest PR head 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08. New runs 49413408914, 49413412500, 49413412627 queued/in progress; latest verdict pending. PR remains draft/unmerged.
+- LIVE-HANDOFF updated in commit 9a9be1b6a372e263dd35afcbe129f75065f3454f.
