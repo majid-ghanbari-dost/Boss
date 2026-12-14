@@ -549,3 +549,13 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - SaveInvoice now leaves issued/terminal invoice item rows untouched during status-only terminal transitions. No refund or inventory changes.
 - Current branch head f52bb14968efc40897a1d144247a61da1b7182b5. CI was in progress for the initial PR head; latest head CI must be confirmed. Existing-database migration test and Windows runtime acceptance remain open. No merge.
 - LIVE-HANDOFF update commit: d2084d35372fe55699e1c16ca20385ca14cd6399.
+
+
+## 2026-12-15 02:22 +03:30 — PR #170 verification refinements
+
+- Latest product branch head f4c17f88d93ea86b5e0986d401edf9f77135d705.
+- Added same-operation-ID/different-payload conflict test and corrected expected log behavior: exact replay does not duplicate log entry; a new rejected duplicate attempt is logged as an immutable rejected operation while invoice audit state remains unchanged.
+- Confirmed row mapper extension is on InvoiceRow (not DraftLock) and migration metadata comment updated.
+- App uses stable per-invoice operation ID for retry replay after lost response.
+- CI for latest head queued/pending at checkpoint (run 49413261135); no green result yet. PR #170 remains draft/unmerged.
+- LIVE-HANDOFF updated in commit ebcf6298f40c02982dbabda91da44a65eb160bb3.
