@@ -591,3 +591,11 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - App workflow 49415737384 still installing MAUI workloads; app tests, self-contained Windows publish, Android debug/release builds not yet confirmed.
 - Review gap: no dedicated test yet found that opens a real pre-revocation SQLite database and proves all four new audit columns migrate without reset/data loss. Also need direct revocation authorization coverage; endpoint currently authenticates and binds store/session/device, but challenge does not name a role threshold. Do not silently impose an unapproved role policy.
 - LIVE-HANDOFF update commit f690929f54c12a0ff7d5a0a0d083798a21b3578b. Keep PR unmerged pending final CI and remaining acceptance checks.
+
+
+## 2026-12-15 02:53 +03:30 — Revocation authorization and legacy migration coverage
+
+- Chose the conservative authorization rule for this destructive financial-document action: MANAGER or above only, reusing HubLevelGuard (Hub owner sessions map to MANAGER). Non-manager devices receive 403 INSUFFICIENT_LEVEL.
+- Product commits: d2468942cf12f929bf8064e1adcc83c02a2c9180 (endpoint gate), 562f481c43bbbc3332144c93b5daa8303e68b02b (positive test uses manager device), 30b9bb7ad17df2018017dd87b3cd4ba44da9833d (operator denied, invoice remains ISSUED), 3383a7eca43a6e026a3ffc9c08365106e23edf6c (legacy schema migration test), 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d3 (strengthens migration test to preserve existing issued status/display number/payload/hash while adding four audit columns).
+- Prior exact-head CI run 49415737357 had Windows Build and Linux full test chain green, but later Windows Hub smokes/tests and App workflow were still running. All new commits require fresh CI.
+- Latest expected product head 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d3; PR #170 remains draft/open/unmerged. LIVE-HANDOFF appended in commit df33229a6376d5b4e9dcb2452bd7c8ce31905c3c.
