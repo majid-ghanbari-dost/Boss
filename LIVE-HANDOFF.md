@@ -195,3 +195,36 @@ Direct GitHub API review confirms the following additional work already landed a
 3. Run targeted screen audit for remaining PO-01 contrast and PO-12 terminology; patch only demonstrated gaps.
 4. Prepare reproducible runtime acceptance scripts/checklists for PO-05/07/08/09/10 and PO-02/03.
 5. Verify Android app/artifact and create final artifact manifest/checksums only against an approved release commit.
+
+
+## Sequential execution mode — 2026-12-14
+
+PO instruction: work strictly one mission at a time to conserve the current chat's context/limits. Keep this handoff updated at every meaningful checkpoint. Do not start the next mission until the current one is verified complete or explicitly blocked and documented. No PR merge without PO approval. PO owns Windows SmartScreen (#PO-04).
+
+### Current active task: Task 1 — PO navigation/back-tab defect (#159)
+- PR: https://github.com/majid-ghanbari-dost/Kandoo/pull/159
+- Branch: `fix/windows-backtab-native-rebind-20261214`
+- Head: `ccd3bc0dcc8d5c6fe641aef2d4ad092aac43a302`
+- Status: OPEN, unmerged.
+- Purpose: restore native Windows back-tab visibility after a page is re-presented; exact regression was UIA reporting the back tab as offscreen / infinite bounds after returning from ProductEditor to Products.
+- PR adds a Windows-only delayed false→computed visibility transition in `KandooTopBar.Attach` on page Appearing and a real Windows UI Automation navigation journey script in CI.
+- Existing runs on the PR head: CI `49234463267` success; Kandoo App `49234463238` success. These are historical head runs, not yet proof against current main.
+- Critical integration finding: branch is DIVERGED from current main: 11 commits ahead, 20 behind. It must be reconciled/rebased onto current main and the exact rebased head must pass CI before acceptance. Do not merge this stale branch as-is.
+- Main's current `KandooTopBar.cs` still has only `page.Appearing += (_, _) => Update(page);`; it does not contain the delayed Windows false→computed native visibility rebind. Therefore the core fix is not already in main.
+- The PR's `App.xaml.cs` and CI script also introduce isolated CI navigation harness flags (`KANDOO_START_PAGE=dashboard`, `KANDOO_SKIP_HUB_AUTOSTART=1`). Preserve only if required by the journey and verify they cannot alter normal installed launches when unset.
+- Acceptance gate: exact-head Windows navigation journey passes, including Products→ProductEditor→Back→Products, filter preservation, then Back→Home, plus unsaved-change prompt and Stay behavior; Windows and Android builds/tests pass; inspect artifacts/logs, not just green status.
+- No merge until PO explicitly approves.
+
+### Work sequence after Task 1
+Task 2: reconcile open startup ownership PR #165 against merged startup fix #167 (avoid duplicate/conflicting changes).
+Task 3: remaining PO-01 contrast audit and fixes.
+Task 4: PO-12 full terminology audit and fixes.
+Task 5: PO-06 customer panel root-cause verification (merged #154/#164 are mitigations; don't overclaim root cause resolved).
+Task 6: runtime acceptance batch PO-02/03/05/07/08/10 (only after their code is stable).
+Task 7: PO-09 60-minute/session-expiry acceptance.
+Task 8: Android runtime/artifact verification, final Setup/APK hashes and manifest.
+This ordering is provisional; update only after each task is closed or blocked.
+
+### Current checkpoint
+- PO confirmed PR #167 installer installs and Kandoo launches successfully on the PO's desktop.
+- Task 1 is active; no new product code has been changed by this checkpoint.
