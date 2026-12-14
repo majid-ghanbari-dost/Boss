@@ -42,3 +42,19 @@
 
 - پیگیری مجدد: Windows app/screenshots اکنون در مرحله Capture app screens light+dark (M-017) است؛ هنوز installer-smoke job در حال اجرا نیست/نتیجه‌ای ندارد.
 - Kandoo App run 49276649740 در Build Android Release APK؛ run 49276639225 همان head قبلاً success شده است.
+
+
+## 2026-12-14 — شواهد موفق visible-window در Installer smoke برای PR #167
+- GitHub CI run `49276639231` روی head `d05e0607cfc4f34e15483bfdf585279b63912665` با conclusion=success تکمیل شد.
+- تمام jobهای اصلی شامل Windows build/tests، Ubuntu build/test، Hub publish smokes، Windows app/screenshots، Installer و Installer smoke موفق شدند؛ Stage-2 evidence به‌صورت skipped بود.
+- Kandoo App run `49276649740` نیز با conclusion=success تکمیل شد (App tests + Windows + Android).
+- لاگ Installer smoke job `151619704067`:
+  - `SMOKE_MAUI_WINDOW_PASS hwnd=524822`
+  - `M025_WINDOW_FIRST_LAUNCH_PASS hwnd=2884116`
+  - `M025_WINDOW_REOPEN_PASS hwnd=2949652`
+  - installer/layout/data folder/Hub/upgrade/uninstall همگی PASS؛ خروجی نهایی `SMOKE_ALL_HARD_CHECKS_PASSED`.
+- Windows app/screenshots job `151611907586` موفق؛ build و capture تصاویر light/dark تکمیل شد.
+- Artifactهای مهم run موفق: `kando-install-smoke`، `kando-hub-c87-setup-exe` (92,080,215 bytes)، `kando-app-win-x64` و شواهد تصویری.
+- Run دیگری از CI روی همان SHA با شناسه `49276649622` هنگام بررسی هنوز in_progress بود؛ آن را با run موفق کامل اشتباه نگیریم.
+- وضعیت انتشار: PR #167 همچنان open و merged=false؛ Setup از CI تولید شده ولی Release نهایی و SHA-256 مستقل خود فایل هنوز ثبت نشده‌اند. هیچ merge/release انجام نشده.
+- نتیجه: تست CI اکنون اثبات می‌کند پنجره Win32 قابل‌مشاهده در نصب، first launch و reopen ایجاد شده؛ تست محلی روی دستگاه PO هنوز انجام نشده و از PO درخواست نصب مجدد نمی‌شود مگر بعداً ضروری شود.
