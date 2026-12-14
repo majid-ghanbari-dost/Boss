@@ -621,3 +621,16 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - Source-level PO-06 finding: customer row grid has fixed columns 130+130+120px, ColumnSpacing 8px across 3 gaps (24px), and horizontal padding 16px each side (32px): minimum row width = 436px. Detail card minimum = 320px; MasterDetailGrid spacing = 20px. Therefore side-by-side content threshold must be at least 436+320+20 = 776px, while current code uses 720px based on an incorrect 380px master width. This is a demonstrated source-level sizing mismatch; runtime evidence is still being collected.
 - Do not change product code yet. First inspect actual Page-Customers screenshot and observed window bounds from the current-main-derived Windows run. If it confirms overflow in the 720–776px content-width band, prepare the focused Technical Challenge and obtain PO approval before changing the layout threshold.
 - Existing PR #154/#164/#169 implementation remains preserved; no reimplementation and no merge.
+
+
+## 2026-12-14 — PO confirmation: PO-06 and PO-01 closed; PO-12 active
+
+- PO confirms the customer detail page issue (PO-06) is resolved in the newly installed Windows build and reports no remaining problem. Close PO-06; do not spend more time on the isolated screenshot run or re-open it absent a new regression. Preserve all merged implementation.
+- PO confirms the contrast/readability issue (PO-01) is also resolved in the newly installed Windows build. Close PO-01; do not reopen absent a new regression.
+- The isolated assistant branch `assistant/po06-runtime-acceptance` and run `49358744283` were investigation-only; no product code or main branch changes were made. Their unfinished visual evidence is no longer a blocker because the PO has accepted the installed build.
+- **Current active mission: PO-12 — store-facing terminology audit.** Inspect current main and merged work only; preserve completed PO-12 work from #151/#166 and existing `PO12TechnicalWordsTests`. Identify actual visible strings still exposing internal terms (Hub/هاب, HTTP status, ports, URL/localhost, raw IDs/tokens, internal paths, build hashes, agent question IDs). Distinguish user-visible release UI from developer-only diagnostics gated off in production.
+- The existing `docs/questions/Q-C-HOLOO-09.md` records unresolved wording ownership and asks for an authoritative string set; it is dated 2026-12-07 and must be reconciled against current main before treating its leak counts as current.
+- Existing approved language includes `سرویس کندو در دسترس نیست` and `تلاش دوباره`. Do not invent final product copy for other message categories or change product code without a focused Technical Challenge and explicit PO approval. No PR merge without PO approval.
+- After PO-12, continue with PO-10, PO-09, runtime acceptance of existing implementations, then Android delivery acceptance, per corrected queue. SmartScreen remains PO-owned and excluded.
+
+**Current status:** PO-06 CLOSED by PO confirmation; PO-01 CLOSED by PO confirmation; PO-12 ACTIVE — repository audit in progress, no product code changed.
