@@ -457,3 +457,12 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - PR #168 was closed as superseded by #169 after leaving a comment explaining that all its PO-06 changes are retained in #169. It was NOT merged. PR #167 remains historical/source reference; no merge was performed.
 - Exact-head runs currently in progress: CI push run `49336839609`; Kandoo App push run `49336839949`; Kandoo App PR run `49336953261`. Do not claim green until results are fetched. Do not provide another Setup to PO until installer workflow passes visible-window gate and artifact identity is verified.
 - Next: monitor all exact-head workflows, inspect installer smoke evidence including `SMOKE_MAUI_WINDOW_PASS` and HWND reopen evidence, then provide the new Setup artifact for PO retest. No merge or next mission until PO confirms visible launch.
+
+
+## 2026-12-14 — PR #169 تازه‌سازی زنده CI و Installer
+- بازخوانی مستقیم GitHub در ساعت 16:52 UTC: PR #169 هنوز OPEN، merged=false، mergeable=true؛ head دقیق همچنان `5220423a19a98f561b03dcc28f0ca912d4cbdcc0` و base `2ec36de35c1760b4ddf279d5ee753175600b09e3` است.
+- Kandoo App در هر دو رویداد Push و Pull Request با موفقیت کامل شده است: runهای `49336839949` و `49336953261`.
+- CI اصلی هر دو رویداد به مرحله Windows Installer رسیده است. Push run `49336839609`: job Installer با شناسه `151832793528` در حال ساخت Setup.exe است؛ تمام مراحل قبلی از جمله Windows app/screenshots و build/testها موفق‌اند.
+- Pull Request run `49336953085`: همه jobهای قبلی از جمله Windows app/screenshots موفق‌اند؛ job Installer با شناسه `151833677808` در صف اجراست.
+- گام بعدی پس از پایان Installer: بررسی job وابسته `Installer smoke` و الزام واقعی HWND قابل‌مشاهده در launch و reopen؛ همچنین استخراج artifact و ثبت SHA-256 فایل EXE. صرف سبز بودن App workflow یا زنده ماندن process برای پذیرش کافی نیست.
+- هیچ Merge انجام نشده؛ PR #169 تا عبور smoke نصب/پنجره و بررسی هویت Setup باز می‌ماند. مجوز مشروط PO برای Merge فقط پس از اثبات موفقیت کامل معتبر است.
