@@ -373,3 +373,31 @@ Follow-up to the previous status checkpoint; exact PR #168 head is unchanged: `3
 
 ### Immediate PO acceptance gate
 The candidate is now available for PO installation. PO-06 is not closed until the customer directory is inspected at 1280px and at the app's minimum 1024px width (side-by-side/stacked behavior, clipping, horizontal overflow, detail card visibility). PO owns SmartScreen; do not make SmartScreen part of this acceptance request. No PR merge or public release has been made.
+
+
+## PO-06 final CI + installer-smoke result — 2026-12-14
+
+This update supersedes the earlier note that installer smoke was not yet present. The job was discovered on a subsequent job-list refresh and independently inspected.
+
+- CI run `49287647394` is now completed with conclusion SUCCESS. All listed jobs succeeded; Stage-2 evidence captures were skipped by condition.
+- Installer smoke job `151657195149` completed SUCCESS. Steps: download exact Setup artifact, install, run installer smoke, publish smoke annotations, upload smoke artifact.
+- Verified smoke log annotations:
+  - `SMOKE_STEP=1_installer PASS`
+  - `SMOKE_STEP=2_layout PASS`
+  - `SMOKE_STEP=2b_data_folder PASS` (data folder under LocalAppData\\Kandoo)
+  - `SMOKE_STEP=3_hub PASS`
+  - `SMOKE_STEP=4_maui PASS` (process remained running after 15s)
+  - `M025_LAUNCH1 ... health=200 within15s`
+  - `SMOKE_STEP=4a_app_hub PASS` (Hub closed on app close and reopened on the same port)
+  - `SMOKE_STEP=4b_upgrade PASS`
+  - `SMOKE_STEP=4c_uninstall PASS`
+  - `SMOKE_OUTCOME=Installer smoke (C-95 layout): all hard checks passed`
+  - `SMOKE_ALL_HARD_CHECKS_PASSED`
+- Smoke artifact `kandoo-install-smoke`, ID `16753272137`, 25,212 bytes, SHA256 `4acb0eff867bb7681551afe4f73d52cf1f26b621c06d8c76a32934a391356ed8`; downloaded ZIP contains `setup-inno.log` and `smoke-outcome.txt`; outcome text independently read and confirms all hard checks passed.
+- Important limitation: this PR #168 smoke asserts installer/layout/data-folder/Hub health, app process survival, Hub restart/reopen, upgrade and uninstall. It does NOT assert a visible Win32 HWND/window; do not conflate it with PR #167's stronger visible-window smoke.
+- Setup artifact remains ID `16753038030`, with extracted EXE SHA256 `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6` and size 92,585,994 bytes.
+- Kandoo App run `49287659014` is SUCCESS (605/605 app tests, Windows app publish, Android Debug/Release builds). CI run `49287647394` SUCCESS (451/451 Windows tests plus all other CI jobs and installer smoke).
+- Duplicate PR-triggered CI run `49287658841` was still in progress at last poll; primary run `49287647394` is the completed passing evidence set.
+
+### Remaining PO-06 gate
+Automated CI and installer smoke are green. The only remaining acceptance for this focused mission is PO visual confirmation of the customer directory at 1280px and minimum 1024px, including panel visibility/clipping and responsive transition. Generic app captures do not navigate to CustomersPage. PR #168 remains OPEN and unmerged; no release was published. Do not start the next mission until PO-06 is accepted. No SmartScreen work is assigned to the assistant.
