@@ -26,3 +26,6 @@
 
 - پیگیری CI: run `49276381479`، job `Build (windows-latest)` با موفقیت تکمیل شد. Windows tests و Hub/installer smoke در زمان بررسی در حال اجرا بودند. این run روی SHA `8d1aa71466ed8d0c6af4c18c2ff8b40f89b4b056` بود؛ head جدیدتر `d05e0607...` هنوز CI pending دارد.
 - تست‌های مستقل ownership از PR #165 نیز به branch #167 منتقل و به‌صورت `M025HubSetupOwnershipTests.cs` اضافه شدند.
+
+- پس از اولین PR، تست regression مستقل `M025HubSetupOwnershipTests.cs` نیز به branch اضافه شد؛ head جدید `d05e0607cfc4f34e15483bfdf585279b63912665`.
+- Run قبلی CI: Ubuntu build/test success، Windows build success، Hub publish smoke success؛ Windows tests و Windows app/screenshots هنوز in_progress در آخرین بررسی.
