@@ -462,3 +462,12 @@ This ordering is provisional; update only after each task is closed or blocked.
 - When a task genuinely requires access to the PO's local Windows device, a real account/device, or a decision only the PO can make, perform all preparatory work first and ask only for that specific unavoidable action. Do not use this exception to delegate ordinary repository work.
 - Work sequentially through the corrected mission queue; update LIVE-HANDOFF and EXECUTION-LOG at meaningful checkpoints. Treat repository evidence as authoritative over agent status claims.
 - This directive supersedes any older wording that frames the PO or Cloud Desktop as responsible for carrying out the assistant's remaining mission queue.
+
+
+## PO-06 — assistant-led runtime verification in progress (2026-12-14)
+
+- Assistant created isolated branch `assistant/po06-runtime-acceptance` from current product main `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`; only the CI workflow's Stage-2 evidence branch condition was extended on this isolated branch. No product code or main branch was changed.
+- CI run: `49358744283` — https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/49358744283. The purpose is to run the existing installed-app Windows UI Automation evidence pipeline against current main-derived product code.
+- Source-level PO-06 finding: customer row grid has fixed columns 130+130+120px, ColumnSpacing 8px across 3 gaps (24px), and horizontal padding 16px each side (32px): minimum row width = 436px. Detail card minimum = 320px; MasterDetailGrid spacing = 20px. Therefore side-by-side content threshold must be at least 436+320+20 = 776px, while current code uses 720px based on an incorrect 380px master width. This is a demonstrated source-level sizing mismatch; runtime evidence is still being collected.
+- Do not change product code yet. First inspect actual Page-Customers screenshot and observed window bounds from the current-main-derived Windows run. If it confirms overflow in the 720–776px content-width band, prepare the focused Technical Challenge and obtain PO approval before changing the layout threshold.
+- Existing PR #154/#164/#169 implementation remains preserved; no reimplementation and no merge.
