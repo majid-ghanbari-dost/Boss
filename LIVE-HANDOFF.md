@@ -548,3 +548,30 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 5. Keep amount/status work explicitly blocked until the current C-PLAT invoice-list response contract is present; do not expand this guard patch to that item.
 
 **Gate:** this is a Technical Challenge only. No branch, code, rebase, PR, or merge has been created. Await PO approval before implementation, consistent with standing governance.
+
+## PO confirmation and Cloud mission queue correction — 2026-12-14 (latest PO statement)
+
+### Windows startup defect — CLOSED by PO confirmation
+- PO explicitly confirmed the Windows app was installed and tested on the PO's own computer and the no-window/startup failure is resolved.
+- PR #169 is already merged into main (merge commit `16bff5090c58ef882304485cd7a1408420872de0`). Its visible-window CI smoke also passed. Mark the startup/no-window mission CLOSED; no further startup work or retest request unless PO reports a new regression. SmartScreen remains PO-owned.
+
+### Active Cloud Desktop mission queue (preserve this order; one mission at a time)
+1. **PO-06 customer detail panel root-cause investigation** — still the active mission. Merged #154/#164 and the PO-06 customer layout changes carried through #169 are preserved. Need actual customer-page runtime/layout evidence and establish whether any clipping/partial-render root cause remains. Do not infer completion from source assertions or generic screenshots. Investigation first; any code change requires a focused Technical Challenge and PO approval.
+2. **PO-01 remaining contrast/accessibility audit** — product edit, invoices, settings, receivables, returns, review queue, home, and customers. Audit actual screens in light/dark; change only demonstrated defects.
+3. **PO-12 full user-facing terminology audit** — nine-page audit; remove inappropriate technical terms such as HUB/هاب, port, URL where exposed to store users. Existing #151/#166 work is preserved.
+4. **PO-10 cascading group/subgroup runtime acceptance** — typed search, scrolling, long lists, selection, editing and deletion. Existing #155/#158 implementation is preserved; validate before considering code changes.
+5. **PO-09 session renewal acceptance** — real session expiry/401 behavior including the requested 60-minute test. Existing #148/#163 implementation is preserved.
+6. **Runtime acceptance of already implemented work** — PO-02/03 navigation and top-bar placement; PO-05 backup destination picker; PO-07 RTL group/subgroup popover placement; PO-08 devices guidance. Do not rewrite completed code merely because runtime acceptance remains.
+7. **Android delivery acceptance** — review app behavior on a real device/supported emulator, verify APK identity/hash and produce final Setup/APK manifest against an approved release commit.
+8. **PO-04 Windows SmartScreen** remains PO-owned and excluded from assistant/Cloud execution.
+
+### Explicitly not active / do not duplicate
+- #159 back-tab: PO has confirmed the Back behavior works; no work unless a new regression is reported.
+- #165 startup ownership: superseded by startup work carried into #169.
+- #167 startup visible-window correction: its work is integrated in #169; #169 is merged and PO has now confirmed the installed Windows app launches. Closed.
+- PR #146 M-031 unsaved-invoice guard is NOT the next Cloud Desktop mission in the agreed queue. A previous assistant status incorrectly promoted it; disregard that recommendation unless PO separately reprioritizes it.
+- Open/stale PR inventory is not the Cloud mission queue. Preserve completed Cloud work and do not merge stale PRs without explicit PO approval.
+
+### Execution discipline
+- This addendum supersedes older queue statements in this file that still describe #159/#165/#167 as pending or put them ahead of PO-06.
+- Work one mission at a time; update LIVE-HANDOFF and EXECUTION-LOG at every meaningful checkpoint. Verify current GitHub state and exact-head evidence before claims. No code, PR merge, or scope change without the applicable PO approval.
