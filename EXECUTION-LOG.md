@@ -644,3 +644,12 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Changed-path job 152115026757 completed SUCCESS on CI run 49419228108. Its actual log lists all 12 changed files, including src/Kandoo.Hub, and confirms `CI_FLAGS build=true installer=true`. This verifies the path-filter correction: the Windows app + real Inno Setup installer + installer smoke lanes will now run for the Hub revocation change.
 - Downstream jobs Build (Windows), Build/test (Linux), design render and design evidence are queued. Latest App workflow 49419235597 is still pending with no jobs. No latest-head test verdict yet.
 - Keep polling exact-head runs. Do not mark the feature complete until the manager/operator tests, legacy migration, full test chains, Windows installer build and installer smoke are green. No merge without PO approval.
+
+## 2026-12-15 03:34 +03:30 — Hub migration test failure isolated and corrected
+
+- CI run 49419228108 on head c00c89bd48d89be03c0663761f40c270574c1363: Windows Build SUCCESS; Hub publish + C-14/C-22 smoke SUCCESS; design board render and all-screen evidence SUCCESS. Linux build/tests failed only one Hub test; Core 150/150 and Cloud 59/59 passed, Hub 156/157 passed.
+- Exact failing test: ExistingPreRevocationDatabaseMigratesAuditColumnsWithoutResetOrDataLoss. It attempted `SaveInvoice(invoice)` merely to commit the migration, but production correctly rejects rewriting an issued invoice with ISSUED_INVOICE_IMMUTABLE. The production immutability rule is correct; the test was wrong.
+- Corrected in product commit 3666a62df468ede02b05e7417f82e16b3604b5b6: after reading and verifying the legacy issued invoice, commit the migration through an unrelated legitimate `SaveProduct` write, then inspect the four audit columns. This preserves issued invoice immutability and tests durable migration. No production behavior weakened.
+- PR #170 remains OPEN/DRAFT/UNMERGED. New head: 3666a62df468ede02b05e7417f82e16b3604b5b6. The failed CI run targets prior head c00c89b and is superseded by this test-only correction.
+- At checkpoint, Windows test job and Windows app/screenshots job were still running on c00c89b. App workflow 49419235597 and overlapping CI runs 49419235625 were still running on c00c89b. Their results are not the verdict for new head 3666a62. Poll newly triggered exact-head workflows, inspect Windows publish/screenshots, and ensure the Installer + Installer smoke lanes run after the latest commit.
+- No merge without PO approval. SmartScreen remains PO-owned and excluded.
