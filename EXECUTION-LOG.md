@@ -234,3 +234,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - New branch head: `38a3722f14cc870457e220eab757cec834a2dc47`; still based on main `2ec36de35c1760b4ddf279d5ee753175600b09e3`; exact diff remains two files.
 - Updated exact-head runs pending: CI `49287658841` / `49287647394`; Kandoo App `49287659014` / `49287647354`. Older failed run `49286985870` is superseded.
 - PO-06 remains active until latest checks and installer evidence are reviewed. Runtime visual capture of CustomersPage still needs verification; do not claim visual acceptance from source tests or design-board renders alone.
+
+
+## PO-06 exact-head CI progress — 2026-12-14
+
+- Current head `38a3722f14cc870457e220d5ee753175600b09e3`? No — verified current branch head is `38a3722f14cc870457e220eab757cec834a2dc47`.
+- Latest CI run `49287647394`: Ubuntu build/tests, all-screen design evidence, design-board render, Changed paths, and Windows solution build have passed. Windows Hub publish/smokes and Windows tests remain in progress.
+- Latest Kandoo App run `49287659014` remains in MAUI workload installation; app tests and Windows/Android app publishing have not begun. Duplicate push run `49287647354` is at the same step.
+- Prior failure on head `5afadcf...` was a stale source-pinned test expecting the old 1500px outer-page breakpoint; corrected in existing test gate on current head. Await exact-head rerun.
+- PR #168 open, unmerged, mergeable. No merge performed.
+- PO-06 remains active; do not begin the next mission until exact-head checks and customer-directory runtime layout evidence are reviewed.
