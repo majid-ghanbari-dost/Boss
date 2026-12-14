@@ -781,3 +781,13 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Prior App workflow run `49415737384` completed SUCCESS for its combined App tests + Windows + Android job, but it too predates the latest commits and is not the final exact-head verdict.
 - Current implementation scope remains audited issued-invoice revocation, MANAGER+ authorization, replay/idempotency, immutable issued content, backup/restore audit preservation, legacy SQLite migration, and explicit no-refund/no-inventory-return behavior.
 - Next actions: poll latest-head CI and App workflow; finish/inspect Windows screenshots and publish artifacts; fix any failures; then verify the actual Windows installer pipeline and update this handoff again. PR stays draft and unmerged pending PO review. SmartScreen remains PO-owned and excluded.
+
+
+## 2026-12-15 03:08 +03:30 — Security guard placement defect found and fixed
+
+- Independent line-by-line PR patch review found the MANAGER-level guard had been inserted in the invoice item-add endpoint instead of the issued-invoice revoke endpoint. This would have blocked ordinary operators from adding draft items while leaving the revoke endpoint insufficiently restricted. Treat this as a release-blocking defect.
+- Corrected in product commit `3df0cbdb37ca6e834419838e086cc909d1b46662`: removed the misplaced guard from `POST .../invoices/{invoice_id}/items` and placed it immediately after authentication in `POST .../invoices/{invoice_id}/revoke`. The existing operator-denial integration test should now exercise the intended route; ordinary operator item-add behavior is restored.
+- PR #170 remains open/Draft/unmerged. Latest head at this checkpoint: `3df0cbdb37ca6e834419838e086cc909d1b46662`.
+- All CI results previously reported are now superseded by this correction. New CI must verify both manager success and operator 403 denial on the exact new head, as well as ordinary invoice item creation.
+- Latest-head CI run 49417523142 had been pending with no jobs; App workflow 49417514350 was installing MAUI workloads. Prior app workflow run 49415737384 passed but predates this fix. Prior CI run 49415737357 passed its Windows/Linux test chain and build/smokes, while Windows screenshot/publish job was still in progress; these are not final-head evidence.
+- Continue polling new CI/App workflows and update this handoff after every material change. No merge without PO approval; SmartScreen remains PO-owned.
