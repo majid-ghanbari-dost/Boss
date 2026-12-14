@@ -474,3 +474,14 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - PR CI run `49336953085` نیز به مرحله ساخت Setup.exe رسیده؛ job Installer شماره `151833677808` هنوز در گام Build Kandoo-Setup-x64.exe است.
 - Kandoo App هر دو run موفق است. هیچ شکست گزارش نشده، اما smoke هنوز نتیجه نداده و هیچ SHA نهایی برای Setup ثبت نشده است.
 - LIVE-HANDOFF و EXECUTION-LOG در این نوبت دوباره از آخرین نسخه main خوانده و به‌روز شدند. Merge تا PASS شدن smoke روی اجرای PR و بررسی artifact متوقف می‌ماند.
+
+
+## 2026-12-14 17:01 UTC — PR #169 passed visible-window gate and merged
+- Exact PR head: `5220423a19a98f561b03dcc28f0ca912d4cbdcc0`. PR CI run `49336953085` completed SUCCESS; Kandoo App PR run `49336953261` completed SUCCESS. Push counterparts `49336839609` and `49336839949` also completed SUCCESS.
+- Installer smoke job on the PR run: `151834838979` SUCCESS. Its actual logs prove `SMOKE_MAUI_WINDOW_PASS hwnd=197154`, `M025_WINDOW_FIRST_LAUNCH_PASS hwnd=1901078`, `M025_WINDOW_REOPEN_PASS hwnd=1966614`, `SMOKE_STEP=4b_upgrade PASS`, `SMOKE_STEP=4c_uninstall PASS`, and `SMOKE_ALL_HARD_CHECKS_PASSED`. This is the required visible top-level HWND evidence, not merely process survival.
+- PR #169 was merged under the PO's explicit conditional authorization after the checks and visible-window smoke passed. Merge commit: `16bff5090c58ef882304485cd7a1408420872de0`. GitHub confirms PR closed/merged and `main` points to that exact merge commit.
+- Main push workflows have started: CI run `49342147768` and Kandoo App run `49342147506` (both queued at initial post-merge check). Monitor these before releasing the main-latest Setup.
+- PR-run Setup artifact `kandoo-hub-c87-setup-exe`: artifact ID `16785075455`, 92,131,244 bytes ZIP, artifact digest `sha256:2d802a4acbbbfa46ddbdccc07df87d9e701d417968a4613ed4b54b695fa24824`. This is the artifact archive digest, NOT yet the extracted Setup.exe SHA-256. Do not represent it as the executable hash.
+- PR-run smoke artifact ID `16784206846`; artifact archive digest `sha256:7e23aaadb10fcff58e3335043be4f76943fb7743c154fef19b25a9233c0f3645`.
+- PO must still install and confirm visible launch on their own PC before marking the original no-window defect accepted. Do not touch Windows SmartScreen; it remains PO-owned.
+- Next: monitor main workflows on merge commit, verify the published main-latest Setup artifact and compute/record the actual Setup.exe SHA-256; then provide PO the exact new installer link and concise test instructions.
