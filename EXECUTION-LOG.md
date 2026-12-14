@@ -32,3 +32,10 @@
 
 - CI روی head نهایی `d05e0607cfc4f34e15483bfdf585279b63912665`: Ubuntu build/test success، Windows build success، design evidence success؛ Windows tests و Hub smoke در حال اجرا.
 - Kandoo App workflow روی همان head هنوز در مرحله نصب MAUI workloads است؛ نتیجه Windows/Android app test نهایی نیست.
+
+## 2026-12-14 — نتیجه جدید CI برای PR #167
+- CI run 49276639231: Ubuntu build/test PASS، Windows build PASS، Windows tests PASS، Hub publish/C-14/C-22 smokes PASS، design evidence PASS.
+- هنوز job Windows app and screenshots در مرحله capture تصاویر Setup wizard light+dark اجرا می‌شود؛ installer smoke هنوز نتیجه قابل‌تأیید ندارد.
+- Kandoo App run 49276639225 روی head d05e0607 با conclusion=success (App tests + Windows + Android).
+- اجرای جدیدتر 49276649740 هنوز در مرحله Build Android Release APK است.
+- PR همچنان باز و merge نشده است. هیچ ادعای رفع کامل یا Setup نهایی صادر نشده.
