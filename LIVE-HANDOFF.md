@@ -600,3 +600,15 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 6. If a genuine product defect is demonstrated, stop at a focused Technical Challenge with reproduction and evidence; wait for PO approval before product code changes.
 
 **Status:** PO-06 remains ACTIVE — implementation preserved; runtime visual acceptance pending. This checkpoint supersedes any implication that the merged layout code alone closes the mission.
+
+
+## Standing PO directive — assistant owns completion of unfinished missions (2026-12-14)
+
+- The assistant is the accountable PM/technical execution owner for the remaining Kandoo mission queue and must actively complete missions one by one; do not routinely hand unfinished work back to Cloud Desktop or ask the PO to trigger Cloud.
+- Cloud Desktop is an executor/evidence source when useful, not the default owner or a required intermediary. The assistant must inspect the repository, implement permitted non-product automation/documentation fixes, run available checks, review evidence, and update this handoff directly.
+- Preserve all completed/merged work. Never redo a closed mission, re-port an already merged implementation, or reopen a completed task without a demonstrated regression.
+- Continue from the exact unfinished point left by prior Cloud work; close the gap rather than restarting the mission.
+- For product-code changes, retain the existing governance: focused Technical Challenge first and explicit PO approval before implementation; no PR merge without PO approval.
+- When a task genuinely requires access to the PO's local Windows device, a real account/device, or a decision only the PO can make, perform all preparatory work first and ask only for that specific unavoidable action. Do not use this exception to delegate ordinary repository work.
+- Work sequentially through the corrected mission queue; update LIVE-HANDOFF and EXECUTION-LOG at meaningful checkpoints. Treat repository evidence as authoritative over agent status claims.
+- This directive supersedes any older wording that frames the PO or Cloud Desktop as responsible for carrying out the assistant's remaining mission queue.
