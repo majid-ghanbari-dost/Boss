@@ -573,3 +573,12 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Root cause: terminal invoice SaveInvoice path skipped item writes unconditionally. The restore workflow rehydrates ISSUED invoices into a fresh database through SaveInvoice; because there were no pre-existing item rows, the invoice was restored without its immutable items and canonical state hash changed.
 - Corrective commit on product branch: 62a0b348fbcdbb7852c6682fc4188696209e1e9b. SaveInvoice now checks whether terminal invoice item rows already exist: it inserts once when restoring into an empty target, and never rewrites existing terminal rows. Draft/non-terminal replacement behavior remains unchanged.
 - LIVE-HANDOFF appended and committed as fe2103d44769ddf783b19a2d9b69c6a8451f9263. Await CI on corrected head; PR #170 remains draft/open/unmerged. Do not mark complete or merge until all required checks and review pass.
+
+
+## 2026-12-15 02:36 +03:30 — Backup/restore audit preservation added
+
+- Follow-up review found that HubInvoiceRestore did not yet include the new revocation audit fields. That would silently drop the reason, actor, timestamp and operation ID when a revoked invoice is restored.
+- Product commit f08fc6f163135731e4da618a7db82918c3075b58 extends restore projection and hydration for all four fields. Null fields are omitted to preserve canonical projection compatibility for invoices that were not revoked.
+- Product commit 45249534a3ce26d2f20cd3a36943145df5559fbd adds a regression assertion for FromInvoice/ToInvoice audit round-trip.
+- Latest expected product head 45249534a3ce26d2f20cd3a36943145df5559fbd; CI status for this head pending. Earlier head 62a0b348fbcdbb7852c6682fc4188696209e1e9b has been superseded. PR #170 remains draft/open/unmerged.
+- LIVE-HANDOFF appended in commit eba647bbf7d49f42c356f0d52faec586c1ae256a.
