@@ -726,3 +726,11 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Stable per-invoice operation ID is used by the app so a retry after a lost response replays the original successful result instead of submitting a second revoke attempt.
 - Latest CI workflow run for this branch is queued/pending at checkpoint (run 49413261135); prior head runs are pending/in progress. No green result yet.
 - PR #170 remains draft and unmerged. Do not mark complete until latest-head CI is green and full review passes.
+
+
+## 2026-12-15 02:24 +03:30 — First CI compile feedback and fixes
+
+- Inspected failed Windows Build job from initial PR head 5d888f3 (run 49413047846). It exposed three compile errors: test referenced SqliteHubStore.GetInventoryEvents() which did not exist; ManagementAccountingTests still called the former no-argument Invoice.Revoke(); and the new test expected direct inventory read access.
+- Fixed by adding a short transaction-backed public inventory-ledger read accessor to SqliteHubStore for integrity assertions, and updating the accounting fixture to call the audited Revoke(reason, device, operationId, timestamp) contract.
+- Latest PR head is 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08. New CI runs 49413408914/49413412500/49413412627 are queued or in progress; latest result not yet known. Older failed run is superseded and must not be used as current verdict.
+- PR #170 remains draft and unmerged. Continue until latest-head Build + Core/Hub/App tests pass.
