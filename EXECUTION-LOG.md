@@ -313,3 +313,14 @@ This ordering is provisional; update only after each task is closed or blocked.
 - #167's `MauiProgram.cs` also logs MAUI creation, window creation, and WindowChrome stages; #168 omits these diagnostics.
 - This is a concrete regression from the earlier PO-confirmed working candidate and the leading likely explanation for the no-window symptom; still not a local reproduction, so not stated as absolute proof.
 - Recommended scoped fix: retain #168 customer-layout changes and integrate the reviewed #167 startup correction into a new exact-head candidate; add/retain hard visible-HWND installer smoke; generate a new Setup artifact. No merge or broad revert. Await explicit PO approval before making this integration patch.
+
+
+## 2026-12-14 — PO-approved combined startup recovery PR #169
+- PO approved integration of the previously PO-confirmed startup fix with PO-06 customer layout.
+- Created branch `fix/po06-restore-windows-startup-20261214` at `5220423a19a98f561b03dcc28f0ca912d4cbdcc0`. Integration commit has parents #168 head `38a3722f14cc870457e220eab757cec834a2dc47` and #167 startup head `d05e0607cfc4f34e15483bfdf585279b63912665`.
+- Restored #167's nine startup/CI/test files while retaining #168's two PO-06 files. Compare to main: 11 files changed. No product files outside the approved #167/#168 scope were changed.
+- Opened PR #169: https://github.com/majid-ghanbari-dost/Kandoo/pull/169 (open, unmerged, mergeable). It restores early Windows diagnostics, the WinUI guarded startup, deferred HubRuntime startup in CreateWindow, SetupWizard Hub supervisor transfer, and ownership/startup regression tests.
+- Confirmed .github/workflows/ci.yml now has a HARD installed MAUI visible-window check: EnumWindows + GetWindowThreadProcessId + IsWindowVisible, requiring a visible HWND within 30 seconds; M-025 first launch and reopen also require HWND. Process survival/Hub health alone is no longer sufficient.
+- Closed PR #168 as superseded after commenting that its PO-06 changes are retained in #169. #168 was not merged. No PR was merged.
+- Exact-head workflows in progress: CI push `49336839609`; Kandoo App push `49336839949`; Kandoo App PR `49336953261`. Results pending; no Setup artifact has been offered to PO.
+- Acceptance remains blocked until exact-head CI and installer visible-window smoke pass, the new Setup artifact is verified, and PO confirms visible launch on their PC.
