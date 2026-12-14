@@ -50,7 +50,7 @@
 - PO در 2026-12-14 اجرای patch و تست را صریحاً تأیید کرد.
 - شاخه تازه از آخرین main ساخته شد: `fix/windows-startup-diagnostics-visible-window-20261214`.
 - PR مستقل: https://github.com/majid-ghanbari-dost/Kandoo/pull/167
-- Head فعلی: `692a8fe02b47a065b3df677f54196377e2c148a2`; base main: `2ec36de35c1760b4ddf279d5ee753175600b09e3`; ahead 9 / behind 0.
+- Head فعلی: `d05e0607cfc4f34e15483bfdf585279b63912665`; base main: `2ec36de35c1760b4ddf279d5ee753175600b09e3`; ahead 9 / behind 0.
 - تغییرات: اصلاح رقابت supervisorها (انتقال اصلاحات مرتبط PR #165 روی main جدید)، ثبت early-startup در `%LOCALAPPDATA%\Kandoo\logs\windows-startup.log`، instrumentation در WinUI/MAUI/WindowChrome و تبدیل smoke از process-alive نرم به تست سخت HWND قابل‌مشاهده در launch/relaunch.
 - تست‌های منبع برای ترتیب ثبت diagnostics و الزام visible-window اضافه شدند.
 - CI PR #167: run CI شماره `49276450128` و Kandoo App `49276450077` در وضعیت pending هنگام آخرین بررسی؛ نتیجه هنوز معلوم نیست.
