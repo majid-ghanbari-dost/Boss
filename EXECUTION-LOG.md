@@ -67,3 +67,7 @@
 - SHA-256 ZIP: `7474a5a9ae5bb0b0704d71972b38c2fb9bc279db29a7a578e63c2a7aaf898321`.
 - این artifact به head `d05e0607cfc4f34e15483bfdf585279b63912665` تعلق دارد و installer smoke همین run تمام hard checks، visible HWND در launch/first launch/reopen، upgrade و uninstall را PASS کرده است.
 - Setup هنوز Release عمومی نیست؛ PR #167 open و merged=false. Merge بدون تأیید PO انجام نمی‌شود.
+
+
+- Artifact شواهد نصب `kandoo-install-smoke` (ID `16747993721`) دانلود و بازبینی شد: `smoke-outcome.txt` تأیید می‌کند تمام hard checks موفق بوده‌اند؛ `setup-inno.log` نیز اجرای Inno Setup برای فایل Kandoo-Setup-x64.exe را ثبت کرده است.
+- CI run دوم `49276649622` هنگام آخرین poll هنوز Windows tests و Windows app/screenshots را اجرا می‌کرد؛ مرجع نتیجه کامل موفق، run `49276639231` است.
