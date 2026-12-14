@@ -759,3 +759,14 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - App workflow 49415737384 remains in progress at MAUI workload installation; app tests, Windows self-contained publish and Android builds are not yet confirmed.
 - Code review found two explicit acceptance items still needing direct coverage before completion: migration test against a real pre-revocation SQLite schema (current runtime migration adds missing columns transactionally, but no dedicated old-schema test was found); and an authorization test for invoice revocation. Current endpoint authenticates and enforces store/session/device binding; role-level policy is not yet explicitly defined in the challenge, so do not silently invent a role restriction. Resolve authorization coverage within the already approved security requirement.
 - Continue polling current workflow jobs, then add focused legacy-schema migration and authorization tests as appropriate. Do not mark done until all required CI, publish/smoke checks and evidence are green. No merge without PO approval.
+
+
+## 2026-12-15 02:53 +03:30 — Authorization and legacy-schema acceptance tests added
+
+- Security review resolved the open authorization threshold conservatively: revocation of an issued financial document now requires MANAGER level or above (Hub owner sessions are treated as MANAGER by existing HubLevelGuard). Authenticated SELLER/OPERATOR sessions receive 403 INSUFFICIENT_LEVEL; the invoice remains ISSUED.
+- Product commit d2468942cf12f929bf8064e1adcc83c02a2c9180 adds the manager-level guard to the revoke endpoint.
+- Product commit 562f481c43bbbc3332144c93b5daa8303e68b02b updates the positive revoke integration test to use a MANAGER-paired device.
+- Product commit 30b9bb7ad17df2018017dd87b3cd4ba44da9833d adds a negative API test proving an ordinary paired OPERATOR cannot revoke and cannot change invoice state.
+- Product commit 3383a7eca43a6e026a3ffc9c08365106e23edf6c adds an old-schema migration test; commit 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d3 strengthens it to migrate an existing ISSUED invoice and assert display number, issued payload/hash, status and legacy row survive while all four audit columns are added.
+- These commits supersede the earlier green Linux test result; latest-head CI must run again. Prior run 49415737357 had Windows Build, Linux build/test chain, and design evidence all green, while Windows Hub smoke/test jobs remained in progress. App workflow 49415737384 remained at MAUI workload installation.
+- Latest expected product head 4680e5a60ddc0792ae2ab64c20e8e601e7eeb5d. PR #170 remains draft/open/unmerged. Re-run all CI and inspect failures before calling this done.
