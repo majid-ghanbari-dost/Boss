@@ -504,3 +504,17 @@ Existing approved text: `سرویس کندو در دسترس نیست` and `تل
 PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 
 **Status:** PO-12 ACTIVE — evidence collection done for first pass; PO approval required before copy/code changes.
+
+
+## 2026-12-14 — PO-12 Technical Challenge approved in principle; execution gate pending
+
+- PO agreed with the proposed terminology policy and user-facing copy direction.
+- Created `challenges/PO-12-USER-FACING-TERMINOLOGY.md` (commit `a33694a775a12a581a1d8407d9dcf323ea5afc09`).
+- The challenge records exact proposed copy for review queue, invoice void status, customer list fallback, three distinct return outcomes, update/download states, and the operational LAN endpoint.
+- Important semantic finding: the current invoice-void click path only changes the status label; it does not persist or send a void event. The proposed copy explicitly avoids a false success claim.
+- Return outcome copy preserves the exact distinction between synced return, local-only return with successful server stock adjustment, and local-only return without server stock adjustment.
+- Review ID should be hidden from ordinary seller UI but retained internally/in support diagnostics. Friendly field-name mapping is conditional on preserving the API contract; no misleading placeholder-only change.
+- No Kandoo product files were changed. PO's policy approval is recorded, but implementation is gated on explicit approval of the technical challenge. Merge remains a separate PO decision.
+- Next: after challenge approval, implement on a focused branch, add/extend `PO12TechnicalWordsTests`, run CI, and present the unmerged PR for PO review.
+
+**Status:** PO-12 audit complete; technical challenge published; implementation approval pending.
