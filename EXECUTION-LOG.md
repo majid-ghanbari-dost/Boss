@@ -540,3 +540,12 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Existing issue/idempotency and immutability tests exist, but no revoke API/idempotency/audit tests were found in the inspected current test files.
 - Conclusion: implementation is feasible without a new persistence subsystem, but requires metadata contract + Hub operation + authenticated API + projection + UI + regression tests. No code, branch, or PR created; policy approval and then separate implementation approval remain required.
 - LIVE-HANDOFF architecture checkpoint commit: 7fd3e7da98629d4ed02167442903b9fb52fc2e78.
+
+## 2026-12-15 — PO approved invoice revocation; implementation PR opened
+
+- PO approved the policy and explicitly instructed implementation. Published focused challenge at challenges/INVOICE-REVOCATION.md, commit 10413923d240ea67f07f0eb1b247185980f29a76.
+- Created product branch feature/invoice-revocation-audited from main e2e12025af62630efc6271611fc9bcc482ce0a45 and opened draft PR #170: https://github.com/majid-ghanbari-dost/Kandoo/pull/170.
+- Implemented aggregate audit metadata, SQLite migration/read/write/hydration, atomic Hub invoice.revoke operation, authenticated endpoint, 409 mapping for invalid/duplicate revokes, invoice-list audit fields, UI reason capture/confirmation/Hub request, deterministic per-invoice operation ID for retry replay, and integration test coverage.
+- SaveInvoice now leaves issued/terminal invoice item rows untouched during status-only terminal transitions. No refund or inventory changes.
+- Current branch head f52bb14968efc40897a1d144247a61da1b7182b5. CI was in progress for the initial PR head; latest head CI must be confirmed. Existing-database migration test and Windows runtime acceptance remain open. No merge.
+- LIVE-HANDOFF update commit: d2084d35372fe55699e1c16ca20385ca14cd6399.
