@@ -254,3 +254,16 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Windows app/screenshots job `151649101342` remains in window-chrome capture step. Installer job/artifact not yet confirmed.
 - Existing app screen capture script expressly does not navigate the app and deletes identical frames; therefore it cannot prove the CustomersPage layout. PO-06 visual runtime check remains outstanding.
 - No merge performed; PR #168 open. Mission remains active until Windows app/installer jobs complete and the customer panel's runtime layout is verified. Do not begin the next mission.
+
+
+## 2026-12-14 16:22 +03:30 — direct GitHub refresh for PO-06 / PR #168
+- Re-read LIVE-HANDOFF and EXECUTION-LOG, then independently queried the product PR, exact-head workflow runs, jobs, steps, and artifacts.
+- PR #168 remains OPEN, merged=false, mergeable=true; exact head `38a3722f14cc870457e220eab757cec834a2dc47`; base main `2ec36de35c1760b4ddf279d5ee753175600b09e3`; 4 commits / 2 changed files.
+- Kandoo App run `49287659014` completed SUCCESS: 605/605 app tests, Windows self-contained app publish, Android Debug/Release APK builds, and release-publish rehearsal all passed.
+- CI run `49287647394`: Windows tests 451/451; Ubuntu build/tests, Windows solution build, Hub publish/C-14/C-22 smokes, design evidence/boards, and Windows app/screenshots all succeeded.
+- Windows app/screenshots job `151649101342` completed successfully, including chrome, Setup wizard, Windows screen, app design-evidence, and customer invoice captures. The generic capture script does not navigate to CustomersPage, so this is not PO-06 visual acceptance.
+- Windows app artifact ID `16751992127`, 94,909,170 bytes; archive digest SHA256 `46c0fbf309830e684ab6bf8c00421059af790abd7273492f7d8b8982e924af20`. Android Release artifact ID `16751891296`; Debug artifact ID `16751546546`.
+- Installer job `151656334920` is in progress; staging and runtime diagnosis succeeded, and Inno Setup is building `Kandoo-Setup-x64.exe`. No installer artifact or installer-smoke result has yet been confirmed.
+- Duplicate same-head CI run `49287658841` remains in progress; keep distinct from `49287647394`.
+- Remaining acceptance: inspect completed exact-head installer + smoke + manifest/hash, then verify CustomersPage at real runtime widths (1280px and minimum 1024px). Do not merge #168 or begin another mission before PO-06 closes and PO explicitly approves merge.
+- Updated LIVE-HANDOFF.md first with the above correction; no product repository files or code were changed in this status refresh.
