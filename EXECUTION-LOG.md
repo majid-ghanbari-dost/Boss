@@ -213,3 +213,14 @@ This ordering is provisional; update only after each task is closed or blocked.
 - The canonical design preview is 1280px and shows the customer table and detail card side-by-side (minimum master 380px, detail 280px), whereas current code stacks below 1500px. This establishes a responsive design mismatch, not a proven clipping root cause.
 - Existing tests are source assertions only; there is no rendered Windows layout/overflow regression test. PR #154 itself leaves root-cause/runtime evidence pending.
 - No product code changed. Technical recommendation: make the smallest additive change to base layout on measured `MasterDetailGrid.Width` and explicit minimum widths, preserving #154/#164's work, and add Windows layout evidence at representative widths. PO approval is required before implementation. PO-06 remains active pending that decision.
+
+
+## PO-06 implementation checkpoint — PR #168 — 2026-12-14
+
+- PO approved the narrow implementation. Created branch `fix/po06-customer-panel-measured-width-20261214` from current main `2ec36de35c1760b4ddf279d5ee753175600b09e3`.
+- PR #168 opened: https://github.com/majid-ghanbari-dost/Kandoo/pull/168
+- Exact head: `5afadcf5577446c2f7277293daf1192395da1520`.
+- Changed only `CustomersPage.xaml.cs` and existing `PO01CustomerDetailLayoutTests.cs`.
+- The responsive layout now uses `MasterDetailGrid.Width`; the side-by-side threshold is 720px (380 master + 320 detail + 20 gap). Side-by-side uses fixed 320px detail width; narrow layout stacks.
+- Preserved merged #154/#164 changes and all unrelated customer logic. No merge performed.
+- CI runs queued: `49286985861` (CI), `49286985870` (Kandoo App). Visual Windows layout evidence still pending; exact-head runs/artifacts must be reviewed before closing the mission.
