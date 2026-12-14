@@ -331,3 +331,30 @@ Current PR head: `38a3722f14cc870457e220eab757cec834a2dc47`.
 
 ### Acceptance state
 Code + unit/source tests + Windows/Android builds are green. PO-06 is not fully closed until the exact-head Windows app/installer jobs complete and the customer-directory layout is visually checked in the resulting candidate. PR #168 remains open/unmerged. Do not start the next mission or merge without PO's explicit approval.
+
+
+## PO-06 live status correction — direct GitHub verification (2026-12-14 16:22 +03:30)
+
+This section supersedes the earlier checkpoint that still showed the Windows app/screenshots job pending. The exact PR #168 head remains `38a3722f14cc870457e220eab757cec834a2dc47`.
+
+### Verified current state
+- PR #168: OPEN, merged=false, mergeable=true; base main `2ec36de35c1760b4ddf279d5ee753175600b09e3`; 4 commits; 2 files changed; no merge performed.
+- Kandoo App run `49287659014`: completed SUCCESS. App tests 605/605; Windows self-contained app publish succeeded; Android Debug and Release APK builds succeeded; branch release-publish rehearsal passed.
+- CI run `49287647394`: Linux build/tests, Windows solution build, design evidence, board rendering, Windows tests, and Windows app/screenshots job all completed successfully.
+- Windows tests: Core 150/150, Cloud 59/59, Hub 154/154, Capture 24/24, HolooConnector 64/64; total 451/451.
+- Windows app/screenshots job `151649101342`: SUCCESS. Window chrome light/dark, Setup wizard light/dark, Windows screen captures, app design-evidence captures, customer invoice captures, and app publish upload all completed. These captures do NOT establish that the CustomersPage was navigated to or that PO-06 layout was visually verified.
+- Exact-head Windows app artifact: `kando-app-win-x64`, ID `16751992127`, size 94,909,170 bytes; artifact digest SHA256 `46c0fbf309830e684ab6bf8c00421059af790abd7273492f7d8b8982e924af20` (digest is for the artifact archive, not a separately verified extracted EXE).
+- Exact-head Android Release APK artifact ID `16751891296`; Android Debug APK artifact ID `16751546546`.
+- Installer job `151656334920` is now running. Its staging/runtime diagnosis completed; current step is building `Kandoo-Setup-x64.exe`. No Setup artifact, installer smoke result, extracted EXE hash, or release link is confirmed yet.
+- A second CI run `49287658841` for the same head is also in progress; it is a duplicate push-triggered run and must not be confused with the largely completed run `49287647394`.
+
+### PO-06 acceptance decision
+- Code and automated checks are green on the exact head.
+- The remaining gates are: (1) finish installer build and inspect any candidate artifact/smoke; (2) obtain real CustomersPage runtime visual evidence at representative widths (1280px and minimum 1024px), or have PO inspect the exact-head installable candidate.
+- Design boards and generic app captures are not substitutes for the customer-directory runtime check.
+- Do not merge PR #168 or start another mission until PO-06 acceptance is closed and PO explicitly authorizes any merge.
+
+### Active next actions
+1. Poll CI run `49287647394`, installer job `151656334920`, and the same-head duplicate CI run `49287658841`.
+2. When installer completes, inspect smoke outcome, exact artifact ID/name/size, manifest and hashes; provide only a verified GitHub Actions artifact URL.
+3. Keep this handoff synchronized with each material status change. Preserve all merged Cloud work; do not touch the user's SmartScreen task.
