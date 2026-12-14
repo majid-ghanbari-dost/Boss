@@ -742,3 +742,11 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Root cause isolated in the PR change: SaveInvoice had been changed to skip all invoice_items writes for terminal invoices to protect issued rows. Restore imports terminal ISSUED invoices into a fresh database through the same SaveInvoice method, so their item rows were never inserted; the restore state hash then mismatched.
 - Fixed on product branch in commit 62a0b348fbcdbb7852c6682fc4188696209e1e9b: terminal invoice items are now inserted once when restoring into a fresh DB (no existing item rows), while already-present terminal rows remain immutable on subsequent status/audit updates. Non-terminal invoices retain the previous replace behavior.
 - This is a genuine regression fix, not a test suppression. Awaiting CI on the new head; do not mark complete until C12, Hub, App, Windows build/publish and remaining checks are green. PR #170 remains draft and unmerged; no PO merge approval has been requested or assumed.
+
+
+## 2026-12-15 02:36 +03:30 — Preserve revocation audit through backup/restore
+
+- Follow-up review found a second restore-integrity requirement: HubInvoiceRestore previously projected only legacy invoice fields. Without extending that DTO, a revoked invoice's audit metadata would be omitted from backup/restore even after the terminal-item insertion fix.
+- Product commit f08fc6f163135731e4da618a7db82918c3075b58 extends HubInvoiceRestore mapping and ToInvoice hydration with revoked_at, reason, actor device and operation ID. Null audit fields are omitted with JsonIgnore so legacy non-revoked restore projections/canonical hashes remain byte-compatible.
+- Product commit 45249534a3ce26d2f20cd3a36943145df5559fbd adds a regression assertion that the revoked invoice audit metadata survives HubInvoiceRestore FromInvoice/ToInvoice round-trip.
+- Latest expected branch head is 45249534a3ce26d2f20cd3a36943145df5559fbd; CI for prior fix head 62a0b348fbcdbb7852c6682fc4188696209e1e9b was queued at last check and is superseded by this newer head. Await latest-head CI. PR #170 remains draft/unmerged.
