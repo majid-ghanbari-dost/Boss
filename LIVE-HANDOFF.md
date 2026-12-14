@@ -750,3 +750,12 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Product commit f08fc6f163135731e4da618a7db82918c3075b58 extends HubInvoiceRestore mapping and ToInvoice hydration with revoked_at, reason, actor device and operation ID. Null audit fields are omitted with JsonIgnore so legacy non-revoked restore projections/canonical hashes remain byte-compatible.
 - Product commit 45249534a3ce26d2f20cd3a36943145df5559fbd adds a regression assertion that the revoked invoice audit metadata survives HubInvoiceRestore FromInvoice/ToInvoice round-trip.
 - Latest expected branch head is 45249534a3ce26d2f20cd3a36943145df5559fbd; CI for prior fix head 62a0b348fbcdbb7852c6682fc4188696209e1e9b was queued at last check and is superseded by this newer head. Await latest-head CI. PR #170 remains draft/unmerged.
+
+
+## 2026-12-15 02:45 +03:30 — Latest-head CI milestone and remaining acceptance gaps
+
+- Product head remains 45249534a3ce26d2f20cd3a36943145df5559fbd; PR #170 remains open/draft/unmerged.
+- CI run 49415737357 on this exact head: Windows Build SUCCESS; Linux Build + Core/Cloud/Hub/Capture/Holoo test chain SUCCESS; Render design boards SUCCESS; Design evidence all screens SUCCESS. Additional Windows Hub publish/C-14/C-22 smoke and Windows tests jobs have started and are still in progress at this checkpoint.
+- App workflow 49415737384 remains in progress at MAUI workload installation; app tests, Windows self-contained publish and Android builds are not yet confirmed.
+- Code review found two explicit acceptance items still needing direct coverage before completion: migration test against a real pre-revocation SQLite schema (current runtime migration adds missing columns transactionally, but no dedicated old-schema test was found); and an authorization test for invoice revocation. Current endpoint authenticates and enforces store/session/device binding; role-level policy is not yet explicitly defined in the challenge, so do not silently invent a role restriction. Resolve authorization coverage within the already approved security requirement.
+- Continue polling current workflow jobs, then add focused legacy-schema migration and authorization tests as appropriate. Do not mark done until all required CI, publish/smoke checks and evidence are green. No merge without PO approval.
