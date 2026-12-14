@@ -48,3 +48,10 @@
 - Existing stores migrate without data loss.
 - UI never reports success before Hub success.
 - CI green; PR opened against main; no merge until PO review.
+
+
+## Authorization decision added during implementation review (2026-12-15)
+
+- Revocation is a manager-level operation. The endpoint reuses `HubLevelGuard`; owner Hub sessions map to MANAGER, while companion devices below MANAGER receive `403 INSUFFICIENT_LEVEL`.
+- The API regression test verifies an ordinary OPERATOR cannot revoke and the issued invoice remains `ISSUED`. Positive revocation coverage uses a MANAGER-paired device.
+- This threshold is intentionally conservative because revocation changes the legal/financial state of an issued document.
