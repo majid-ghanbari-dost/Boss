@@ -293,3 +293,13 @@ PO approved the focused implementation after the source audit. A minimal patch w
 - Runtime visual/layout acceptance is not yet established. Inspect exact-head CI and artifacts before declaring done; do not merge without PO approval.
 
 Current active mission remains PO-06 until exact-head checks and available Windows visual evidence are reviewed. No other mission may start yet.
+
+
+## PO-06 regression-gate correction — 2026-12-14
+
+- First exact-head app test run on #168 exposed one stale source-pinned assertion in Cloud's existing `PO01ThemeGateCustomersTests`: it still required the superseded 1500px outer-page breakpoint. This was not an app compile failure; the test suite reported 605 passed / 1 failed.
+- Preserved the existing test and updated its PO-06 assertion to verify the new measured `MasterDetailGrid.Width` behavior and the 380/320/20 design minimums.
+- Removed the redundant new assertion block from `PO01CustomerDetailLayoutTests`; its original XAML 320px minimum-width test is restored unchanged.
+- Latest PR head is now `38a3722f14cc870457e220eab757cec834a2dc47`, still based directly on main `2ec36de35c1760b4ddf279d5ee753175600b09e3`. Final diff remains exactly two files: `CustomersPage.xaml.cs` and the existing `PO01ThemeGateCustomersTests.cs`.
+- New exact-head CI runs queued/pending: CI `49287658841` (and duplicate push-triggered `49287647394`); Kandoo App `49287659014` (and duplicate `49287647354`). Older failed run `49286985870` is superseded by the updated head.
+- Do not close PO-06 yet. Verify the updated app test, exact-head CI, Windows app publish, and installer smoke evidence; then report the remaining runtime visual acceptance gap if CI does not supply a real CustomersPage capture. No merge without PO approval.
