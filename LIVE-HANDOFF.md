@@ -634,3 +634,28 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - After PO-12, continue with PO-10, PO-09, runtime acceptance of existing implementations, then Android delivery acceptance, per corrected queue. SmartScreen remains PO-owned and excluded.
 
 **Current status:** PO-06 CLOSED by PO confirmation; PO-01 CLOSED by PO confirmation; PO-12 ACTIVE — repository audit in progress, no product code changed.
+
+
+## PO-12 — current-main visibility audit checkpoint (2026-12-14)
+
+**Product baseline:** `majid-ghanbari-dost/Kandoo` main `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`. No product files changed.
+
+### Confirmed candidate leaks in release-visible flows
+- **Review queue:** `ReviewQueuePage.xaml.cs` writes raw HTTP status numbers into `IssueStatusLabel` on action failures (around lines 267, 323, 360, 402). The XAML also exposes the review ID, asks for a technical field path (placeholder `customer.phone`), and exposes a hidden-by-default developer section; only the first three are visible candidate issues, while dev-only fields are not a release defect.
+- **Invoice details:** `InvoiceDetailsPage.xaml.cs` says `درخواست ابطال ثبت شد (ساختن رخداد ابطال در هاب).` (around line 115); replace internal architecture wording with truthful store language after PO copy approval.
+- **Customers:** `HubCustomersDataSource.cs` returns the literal `مسیر خواندن مشتری‌ها در هاب ... (HTTP 404)` to the page (around line 109). This is a visible endpoint-implementation detail, not appropriate store copy.
+- **Returns:** `HubReturnsDataSource.cs` returns messages exposing `هاب`, `/returns`, and `HTTP 404` (around lines 287–291). Preserve the distinction between local recording and server synchronization; do not mask this behavior or claim synchronization that did not occur.
+- **Settings / update:** release-visible version check writes numeric HTTP codes and redacted exception text into `AppVersionStatusLabel` (around lines 760–774); release update-launch status prints the raw release URL (around lines 789–804). The displayed app version and Store ID need an explicit product decision on whether they remain visible or move into copied diagnostics.
+- **Devices:** the release UI has a friendly label for the local network address but its placeholder is a raw URL with IP and port (around line 140). This value may be operationally necessary for phone pairing, so retain only if PO confirms the manager is expected to copy/enter it.
+- **Developer-only UI excluded from release findings:** Settings `DiagnosticsCard` is explicitly `IsVisible=False` and documented as visible only under `DevToolsGate`; ReviewQueue's `DataSourceDevSection` is also `IsVisible=False`. Do not count those internal Hub/URL/token fields as store-visible unless a release capture disproves the gate.
+
+### Prior work preserved / findings not repeated as current
+- Existing `PO12TechnicalWordsTests.cs` covers SetupWizard and Devices page Persian-Hub literals plus Setup exception text; it does not cover the visible action/error copy above.
+- The historical `Q-C-HOLOO-09.md` is not treated as current evidence. Product #151/#166 work remains preserved. Earlier audit claims about Setup path, product agent question ID, and other strings must be rechecked before inclusion; they were not promoted to confirmed current findings in this checkpoint.
+
+### Governance / next action
+- Existing approved service-unavailable wording remains `سرویس کندو در دسترس نیست` / `تلاش دوباره`.
+- Do not invent final copy for failed save, duplicate/name clash, permission denied, local-only return, or unsupported customer route. Prepare one focused PO-12 Technical Challenge with exact replacement proposals and ask for approval. No product code changes until explicit PO approval; no PR merge without approval.
+- PO-06 and PO-01 are CLOSED by direct PO confirmation from the newly installed Windows build. The isolated PO-06 screenshot run is no longer a blocker.
+
+**Status:** PO-12 ACTIVE — audit evidence gathered, product-code changes blocked pending PO copy/scope ruling.
