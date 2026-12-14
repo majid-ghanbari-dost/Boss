@@ -203,3 +203,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - PO's clarified execution rule: preserve all completed Cloud work; work only on unfinished or near-complete missions; inspect current implementation/evidence before editing; make minimal additive changes; avoid duplicate work or discarding Cloud changes.
 - Sequential queue reset: current assistant mission is PO-06 customer-detail-panel root-cause investigation (investigation only; no code change until a focused technical challenge and PO approval). Subsequent candidates: remaining PO-01 contrast, PO-12 terminology, PO-10 end-to-end dropdown acceptance, PO-09 session-expiry validation, then remaining runtime acceptance and Android artifact validation.
 - PO-04 SmartScreen remains PO-owned. No PR merge without explicit PO approval.
+
+
+## PO-06 customer detail panel — source audit — 2026-12-14
+
+- Reviewed merged PR #154 and #164 diffs and current main files `CustomersPage.xaml`, `CustomersPage.xaml.cs`, plus `docs/design/Customers.dc.html`.
+- Confirmed Cloud's work is present and preserved: #154's 1500px stacking breakpoint/theme-aware rows and #164's 320px detail column/minimum width.
+- The current layout decision uses `CustomersPage.Width`, not the measured width of `MasterDetailGrid`; the main content is also capped at 1080px and has sidebar/padding constraints. This makes the breakpoint an indirect measure of the actual available content width.
+- The canonical design preview is 1280px and shows the customer table and detail card side-by-side (minimum master 380px, detail 280px), whereas current code stacks below 1500px. This establishes a responsive design mismatch, not a proven clipping root cause.
+- Existing tests are source assertions only; there is no rendered Windows layout/overflow regression test. PR #154 itself leaves root-cause/runtime evidence pending.
+- No product code changed. Technical recommendation: make the smallest additive change to base layout on measured `MasterDetailGrid.Width` and explicit minimum widths, preserving #154/#164's work, and add Windows layout evidence at representative widths. PO approval is required before implementation. PO-06 remains active pending that decision.
