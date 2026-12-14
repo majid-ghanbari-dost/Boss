@@ -324,3 +324,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Closed PR #168 as superseded after commenting that its PO-06 changes are retained in #169. #168 was not merged. No PR was merged.
 - Exact-head workflows in progress: CI push `49336839609`; Kandoo App push `49336839949`; Kandoo App PR `49336953261`. Results pending; no Setup artifact has been offered to PO.
 - Acceptance remains blocked until exact-head CI and installer visible-window smoke pass, the new Setup artifact is verified, and PO confirms visible launch on their PC.
+
+
+## 2026-12-14 16:52 UTC — PR #169 CI/Installer checkpoint
+- Refreshed PR #169 and exact-head GitHub Actions for `5220423a19a98f561b03dcc28f0ca912d4cbdcc0`.
+- PR remains OPEN, unmerged, mergeable=true; base `2ec36de35c1760b4ddf279d5ee753175600b09e3`.
+- Kandoo App PR run `49336953261` and push run `49336839949`: SUCCESS.
+- CI PR run `49336953085`: all prerequisite jobs SUCCESS, including Windows app/screenshots; Installer job `151833677808` QUEUED.
+- CI push run `49336839609`: all prerequisite jobs SUCCESS; Installer job `151832793528` IN_PROGRESS at “Build Kandoo-Setup-x64.exe with Inno Setup”.
+- Hard visible-window smoke is present in workflow source: visible HWND required within 30 seconds; M-025 first launch and reopen each require HWND. It has not yet run on this head because installer build is still pending/in progress.
+- No new Setup artifact/SHA and no installer-smoke result verified yet. Do not merge or claim launch fix accepted until the installer smoke passes and exact artifact identity is recorded.
