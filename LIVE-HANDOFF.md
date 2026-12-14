@@ -102,3 +102,7 @@
 - این فایل هنوز Release عمومی جدید نیست؛ PR #167 همچنان open و merged=false است. فایل را به‌عنوان نسخه نهایی/قابل توزیع عمومی معرفی نکن.
 - CI run دیگر `49276649622` روی همان head هنوز in_progress است؛ run کامل `49276639231` و Kandoo App `49276649740` موفق‌اند.
 - تصمیم Merge همچنان با PO است. گام بعد: بازبینی نهایی diff و manifest، سپس ارائه Merge gate به PO؛ پس از تأیید Merge، انتشار Release و ثبت checksum/manifest نهایی.
+
+
+- تکمیل بررسی artifact شواهد: `kandoo-install-smoke` (ID `16747993721`) نیز دانلود و بازبینی شد؛ ZIP شامل `smoke-outcome.txt` با متن دقیق `Installer smoke (C-95 layout): all hard checks passed` و لاگ واقعی Inno Setup است. لاگ Setup مسیر `Kandoo-Setup-x64.exe` در CI را تأیید می‌کند.
+- CI اجرای دوم `49276649622` هنوز فقط Windows tests و Windows app/screenshots را در حال اجرا نشان می‌دهد؛ run کامل و موفق `49276639231` همچنان مرجع اصلی evidence برای installer smoke است.
