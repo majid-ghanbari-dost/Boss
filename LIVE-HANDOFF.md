@@ -73,3 +73,21 @@
 
 - به‌روزرسانی بعدی 2026-12-14: CI هنوز in_progress است؛ job Windows app/screenshots از capture تصویر Setup wizard به capture تصاویر App screens light+dark (M-017) رسیده است. این نشان می‌دهد workflow پیش رفته، ولی installer-smoke job هنوز آغاز/گزارش نشده است.
 - Kandoo App run 49276649740 همچنان در مرحله Build Android Release APK است؛ اجرای قبلی 49276639225 برای همان SHA با success کامل شده.
+
+
+## نتیجه قطعی‌تر CI و Installer smoke — 2026-12-14 (بررسی مستقیم GitHub)
+- PR #167 همچنان open، merged=false و mergeable=true است؛ PO هنوز Merge را تأیید نکرده و هیچ Merge انجام نشده است.
+- Head بررسی‌شده: `d05e0607cfc4f34e15483bfdf585279b63912665`.
+- CI run موفق و کامل: `49276639231`؛ همه jobهای اصلی success شده‌اند، شامل Windows build، Windows tests، Ubuntu build/test، Hub publish smokes، Windows app/screenshots، Installer و Installer smoke. فقط Stage-2 evidence captures به‌صورت skipped ثبت شده است.
+- Kandoo App run `49276649740`: success؛ job واحد App tests + Windows + Android موفق است.
+- مهم‌ترین مدرک: لاگ job Installer smoke شماره `151619704067` صریحاً این سه annotation را ثبت کرده:
+  - `SMOKE_MAUI_WINDOW_PASS hwnd=524822`
+  - `M025_WINDOW_FIRST_LAUNCH_PASS hwnd=2884116`
+  - `M025_WINDOW_REOPEN_PASS hwnd=2949652`
+- همان Installer smoke همچنین installer/layout/data-folder/Hub، upgrade و uninstall را PASS کرده و `SMOKE_ALL_HARD_CHECKS_PASSED` ثبت شده است.
+- Windows app/screenshots job `151611907586` نیز موفق بوده و تمام مراحل build، chrome screenshots، Setup wizard screenshots، app screens light/dark و publish app را گذرانده است.
+- Artifactهای run موفق موجود و منقضی‌نشده‌اند؛ از جمله `kando-install-smoke`، `kando-hub-c87-setup-exe` (92,080,215 bytes)، `kando-app-win-x64` و screenshots/evidence artifacts.
+- یک CI اجرای مجدد/جدیدتر روی همین SHA با run `49276649622` در زمان بررسی هنوز in_progress بود؛ در آن، Windows tests و Windows app/screenshots در حال اجرا بودند. این را از run کامل موفق `49276639231` جدا نگه می‌داریم.
+- نتیجه فنی: اکنون شواهد CI نشان می‌دهد installer واقعاً برنامه را اجرا کرده و HWND قابل‌مشاهده را در اجرای معمول، first launch و reopen پیدا کرده است. این یک موفقیت مهم و واقعی است؛ اما هنوز تضمین نمی‌کند روی دستگاه PO هم تمام شرایط یکسان باشد.
+- تحویل نهایی هنوز بسته نشده: PR #167 Merge نشده؛ Release رسمی از همین SHA منتشر نشده؛ SHA-256 خود فایل Setup.exe این artifact هنوز به‌صورت مستقل ثبت نشده است. هیچ‌یک از این‌ها را ادعای انجام‌شده تلقی نکن.
+- گام بعدی: بررسی artifact/manifest و تطبیق installer با head دقیق؛ استخراج SHA-256 و ثبت آن؛ سپس ارائه PR برای تأیید PO. SmartScreen/signing همچنان خارج از scope و مسئول PO است.
