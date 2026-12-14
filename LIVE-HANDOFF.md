@@ -358,3 +358,18 @@ This section supersedes the earlier checkpoint that still showed the Windows app
 1. Poll CI run `49287647394`, installer job `151656334920`, and the same-head duplicate CI run `49287658841`.
 2. When installer completes, inspect smoke outcome, exact artifact ID/name/size, manifest and hashes; provide only a verified GitHub Actions artifact URL.
 3. Keep this handoff synchronized with each material status change. Preserve all merged Cloud work; do not touch the user's SmartScreen task.
+
+
+## PO-06 installer artifact produced and independently hashed — 2026-12-14
+
+Follow-up to the previous status checkpoint; exact PR #168 head is unchanged: `38a3722f14cc870457e220eab757cec834a2dc47`.
+
+- Installer job `151656334920` completed SUCCESS. Inno Setup build succeeded; branch release-publish rehearsal succeeded. Main release publish and Stage-2 candidate publish/verification were correctly skipped by workflow conditions; no release was published.
+- Setup artifact: `kando-hub-c87-setup-exe`, artifact ID `16753038030`, ZIP size 92,107,728 bytes, archive SHA256 `a7ce058a65a9eb19e8ad6df5996da0741388185ad0ec2d71ffb0c17e6a148866`.
+- Downloaded and inspected the exact artifact ZIP. It contains exactly one file: `Kandoo-Setup-x64.exe`, size 92,585,994 bytes. Independently computed EXE SHA256: `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6`.
+- Verified artifact URL: https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/49287647394/artifacts/16753038030 (GitHub Actions ZIP download; artifact expires 2026-12-21 unless retained by GitHub).
+- This workflow's Installer job builds and uploads the Setup, but no dedicated installer-smoke job/result is present in the observed job/step list for this run. Do NOT claim install/upgrade/uninstall smoke passed for PR #168.
+- CI run `49287647394` still reports workflow-level in_progress despite the Installer job and Windows app/screenshots job completing successfully; check remaining jobs and final run conclusion before treating the entire workflow as green. Same-head PR-triggered run `49287658841` is also still in progress.
+
+### Immediate PO acceptance gate
+The candidate is now available for PO installation. PO-06 is not closed until the customer directory is inspected at 1280px and at the app's minimum 1024px width (side-by-side/stacked behavior, clipping, horizontal overflow, detail card visibility). PO owns SmartScreen; do not make SmartScreen part of this acceptance request. No PR merge or public release has been made.
