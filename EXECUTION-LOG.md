@@ -381,3 +381,20 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Eight open PRs compared with current main: #165 (10/35 ahead/behind, superseded by #169); #159 (11/39, prior PO-confirmed Back behavior; do not redo); #146 (1/66, M-031 guard; runtime journeys/screenshots absent); #143 (3/72); #141 (36/76); #129 (80/66); #127 (1/205, mergeable=false); #88 (16/222, draft and owner visual gate pending). No stale branch is safe for direct merge.
 - Issue #120 remains open for real customer-invoice light/dark audit; no current PR; old branch is 673 commits behind per last recorded issue evidence.
 - Next recommended Technical Challenge is #146 only after source/diff comparison against current main and current navigation contracts. Governance unchanged: no code/rebase/merge until written challenge and PO approval. SmartScreen remains PO-owned.
+
+## 2026-12-14 21:35 +03:30 — Technical Challenge prepared: M-031 unsaved invoice guard
+
+### Exact current-main source comparison
+- On current product main `5dc49c0`, `src/Kandoo.App/CreateInvoicePage.xaml.cs` does NOT capture a form baseline, register `KandooTopBar.SetLeaveGuard`, or override `OnBackButtonPressed`. This confirms the unsaved-invoice protection is not yet implemented on main.
+- Current `KandooTopBar.cs` already exposes `SetLeaveGuard` and `NavigateBackAsync`; the shared navigation path already invokes the guard before popping. This keeps the required production scope narrow.
+- PR #146's exact patch adds snapshot comparison for operation ID, customer phone, phone switch, print option, input fields and added invoice rows; it prompts before leaving dirty forms and routes system back through `NavigateBackAsync`. Successful issue continues to use its existing direct `Navigation.PopAsync()` path.
+- PR #146 adds `InvoiceLeaveGuardTests.cs`, but these are source-text assertions plus pure snapshot comparison; they do not prove real Windows keyboard/mouse navigation or dialog behavior. Its PR description explicitly says real journeys/screenshots are not verified.
+
+### Proposed bounded acceptance (no implementation started)
+1. Rebase/port only the CreateInvoicePage guard and the necessary tests onto a fresh branch from current main; do not merge the 66-commit-old branch wholesale.
+2. Verify clean form back has no prompt; any changed field/toggle/added row triggers prompt; “stay” preserves values; “leave without saving” returns to the correct parent.
+3. Exercise top-bar Back and Windows system/Esc/Alt+Left back through the same guard; verify successful invoice issue still returns without a discard prompt.
+4. Capture real Windows app evidence at the exact tested head; add behavioral tests where practical, not source-text-only acceptance. Run exact-head CI and App workflows.
+5. Keep amount/status work explicitly blocked until the current C-PLAT invoice-list response contract is present; do not expand this guard patch to that item.
+
+**Gate:** this is a Technical Challenge only. No branch, code, rebase, PR, or merge has been created. Await PO approval before implementation, consistent with standing governance.
