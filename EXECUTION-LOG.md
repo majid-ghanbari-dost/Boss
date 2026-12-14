@@ -628,3 +628,12 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Product head now 3844d7c8015b81166afa3367e31d50da29d1db50; PR #170 remains open/Draft/unmerged. The earlier failed CI is superseded; exact-head CI must rerun the operator/manager, ordinary invoice flow, C-98 smoke, and durable legacy migration tests.
 - CI run 49418937594 was in progress at last poll (jobs queued after path detection); duplicate CI run 49418947765 and App run 49418947757 were pending. Continue polling all workflows against current head; Windows installer/publish evidence is still outstanding.
 - No merge without PO approval. SmartScreen remains PO-owned and excluded.
+
+## 2026-12-15 03:24 +03:30 — Ensure Hub changes rebuild the actual Windows installer
+
+- Further inspection of CI path filtering found a delivery gap: scripts/Get-CiChangeSet.ps1 explicitly says the installer embeds both app and Hub, but its installer trigger only considered src/Kandoo.App, packaging, scripts and workflow paths. A Hub-only product change (including this invoice revocation feature) would run tests but skip the installer, leaving the delivered Setup.exe without the new Hub endpoint.
+- Fixed in product commit c00c89bd48d89be03c0663761f40c270574c1363: include src/Kandoo.Hub/ in the installer-trigger path filter and update its explanatory comment. This is necessary to ensure the actual Setup.exe packages the changed Hub.
+- Product branch head at checkpoint: c00c89bd48d89be03c0663761f40c270574c1363. PR #170 remains open/Draft/unmerged.
+- CI run 49419056420 on the prior head 3844d7c was progressing through build/test jobs; its installer lane would have been skipped under the old path filter. New runs must confirm Changed paths reports installer=true and that the Windows app + Installer + Installer smoke jobs actually execute.
+- The earlier CI failures from head 4680e5a were diagnosed: misplaced MANAGER guard (fixed in 3df0cbdb37ca6e834419838e086cc909d1b46662) and non-committed migration test (fixed in 3844d7c8015b81166afa3367e31d50da29d1db50). Latest exact-head CI remains pending after the successive fixes.
+- Keep PR Draft and unmerged; PO approval is still required. SmartScreen remains PO-owned and excluded.
