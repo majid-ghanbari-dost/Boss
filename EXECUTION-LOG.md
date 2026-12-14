@@ -566,3 +566,10 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Added transaction-backed inventory ledger read accessor and updated the accounting test to use audited revoke metadata.
 - Latest PR head 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08. New runs 49413408914, 49413412500, 49413412627 queued/in progress; latest verdict pending. PR remains draft/unmerged.
 - LIVE-HANDOFF updated in commit 9a9be1b6a372e263dd35afcbe129f75065f3454f.
+
+## 2026-12-15 02:31 +03:30 — Restore regression found and corrected
+
+- Latest checked PR #170 head before fix: 88202b7da112d1e44dd6d9ffebf06e9f15cc0e08. CI run 49413412500: Windows Build passed; C12 cloud restore round-trip failed on both Windows and Linux with CONSISTENCY_MISMATCH (Core passed 150/150; Cloud 58/59; Hub tests skipped due test-chain failure). App workflow 49413412627 was still in progress at inspection.
+- Root cause: terminal invoice SaveInvoice path skipped item writes unconditionally. The restore workflow rehydrates ISSUED invoices into a fresh database through SaveInvoice; because there were no pre-existing item rows, the invoice was restored without its immutable items and canonical state hash changed.
+- Corrective commit on product branch: 62a0b348fbcdbb7852c6682fc4188696209e1e9b. SaveInvoice now checks whether terminal invoice item rows already exist: it inserts once when restoring into an empty target, and never rewrites existing terminal rows. Draft/non-terminal replacement behavior remains unchanged.
+- LIVE-HANDOFF appended and committed as fe2103d44769ddf783b19a2d9b69c6a8451f9263. Await CI on corrected head; PR #170 remains draft/open/unmerged. Do not mark complete or merge until all required checks and review pass.
