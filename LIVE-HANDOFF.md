@@ -303,3 +303,14 @@ Current active mission remains PO-06 until exact-head checks and available Windo
 - Latest PR head is now `38a3722f14cc870457e220eab757cec834a2dc47`, still based directly on main `2ec36de35c1760b4ddf279d5ee753175600b09e3`. Final diff remains exactly two files: `CustomersPage.xaml.cs` and the existing `PO01ThemeGateCustomersTests.cs`.
 - New exact-head CI runs queued/pending: CI `49287658841` (and duplicate push-triggered `49287647394`); Kandoo App `49287659014` (and duplicate `49287647354`). Older failed run `49286985870` is superseded by the updated head.
 - Do not close PO-06 yet. Verify the updated app test, exact-head CI, Windows app publish, and installer smoke evidence; then report the remaining runtime visual acceptance gap if CI does not supply a real CustomersPage capture. No merge without PO approval.
+
+
+## PO-06 exact-head CI progress — 2026-12-14
+
+Latest code head remains `38a3722f14cc870457e220eab757cec834a2dc47`.
+
+- Latest CI run `49287647394` is in progress. Completed successfully: Changed paths, Ubuntu build+tests, all-screen design evidence, design-board rendering, and Windows solution build. Windows Hub publish/smokes and Windows test jobs are still in progress.
+- Latest Kandoo App run `49287659014` is in progress at `Install MAUI workloads`; the app-logic test and Windows/Android app publishes have not started yet. Duplicate push-triggered run `49287647354` is at the same step. No result is claimed for either.
+- The previous exact-head app test failure was specifically the stale PO-06 assertion and has been corrected on the current head; the new run must confirm it.
+- PR #168 remains open, unmerged, and mergeable. No merge or release action has been taken.
+- Do not close PO-06 or start the next mission until the latest head's checks finish and the customer-directory runtime layout evidence is reviewed. Design-board renders are not runtime proof.
