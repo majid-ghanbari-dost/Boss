@@ -228,3 +228,24 @@ This ordering is provisional; update only after each task is closed or blocked.
 ### Current checkpoint
 - PO confirmed PR #167 installer installs and Kandoo launches successfully on the PO's desktop.
 - Task 1 is active; no new product code has been changed by this checkpoint.
+
+
+## PO correction — reclassify completed Cloud work (2026-12-14)
+
+PO clarified that the Windows app top-bar Back button is already fixed and worked correctly in the Setup candidate downloaded and installed by PO. Therefore:
+- #159 is **not an active task for the assistant**. Do not rebase, modify, retest, or merge it as part of the assistant's work unless PO later reports a regression.
+- The fact that #159 remains open on GitHub does not override PO's successful runtime confirmation for the installed candidate.
+- #165's Hub-supervisor ownership change was ported into #167. Treat #165 as superseded/duplicate work; do not merge or rework it independently.
+- #167's startup diagnostics/visible-window work has passed CI and PO install-and-launch confirmation. It is Cloud-completed work awaiting PO's merge/release decision; do not rewrite it or take its merge decision away from PO.
+- General execution rule: preserve Cloud's completed work. The assistant should select only genuinely unfinished or near-complete missions, inspect the existing implementation and evidence first, and make the smallest safe additive change. Avoid duplicate implementation, branch replacement, or loss of Cloud work.
+- Work strictly one mission at a time. At each checkpoint update this handoff and EXECUTION-LOG. Never merge any PR without PO approval.
+
+### Corrected mission queue
+1. Do not touch #159, #165, or #167 absent a new PO-reported defect or explicit request. #159 has PO runtime confirmation; #165 is superseded by #167; #167 awaits PO merge/release decision.
+2. Next assistant investigation: PO-06 customer detail panel — establish the exact remaining defect/root cause beyond merged mitigations #154/#164. Investigation only first; any code change requires a focused technical challenge and PO approval.
+3. Then, one at a time, assess remaining PO-01 contrast and PO-12 terminology gaps using existing merged code and current design references; patch only proven gaps.
+4. Then validate PO-10 cascading group/subgroup behavior and PO-09 session renewal using existing merged implementations before considering code changes.
+5. Runtime acceptance for merged PO-02/03/05/07/08 and Android artifact/device validation remain separate acceptance tasks, not invitations to rewrite completed code.
+6. PO-04 SmartScreen remains PO-owned.
+
+Current active assistant mission: **PO-06 root-cause investigation only**. No product code has been changed for this mission yet.
