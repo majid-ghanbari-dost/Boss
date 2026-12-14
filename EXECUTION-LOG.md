@@ -483,3 +483,24 @@ This ordering is provisional; update only after each task is closed or blocked.
 - No product code changed. Next step is to finish the current-main page-by-page visibility audit and prepare a focused PO-12 Technical Challenge with exact file/line, release visibility, proposed plain-Persian replacement, and any copy decision requiring PO ruling. Preserve #151/#166 and existing tests; no merge without approval.
 
 **Status:** PO-06 CLOSED; PO-01 CLOSED; PO-12 ACTIVE.
+
+
+## 2026-12-14 — PO-12 current-main audit checkpoint
+
+Product main verified at `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`. No product files changed.
+
+Confirmed current release-visible copy issues:
+1. Review queue action handlers expose raw HTTP status numbers in Persian messages (`ReviewQueuePage.xaml.cs` around 267, 323, 360, 402). The page also displays a review ID and a technical field-path placeholder (`customer.phone`).
+2. Invoice detail void status exposes internal Hub architecture wording (`InvoiceDetailsPage.xaml.cs` around 115).
+3. Customer directory fallback exposes Hub endpoint and HTTP 404 implementation details (`Logic/HubCustomersDataSource.cs` around 109).
+4. Return outcomes expose Hub, API route `/returns`, and HTTP 404 (`Logic/HubReturnsDataSource.cs` around 287–291). Copy must preserve whether a return is only local or actually synchronized.
+5. Settings release version check exposes numeric HTTP status and redacted exception detail; update-launch feedback exposes a raw URL (`SettingsPage.xaml.cs` around 760–804).
+6. Devices pairing UI labels the address clearly but shows a raw IP:port URL placeholder; this may be needed for phone pairing and requires PO ruling before removal.
+
+Explicitly excluded: Settings DiagnosticsCard and ReviewQueue DataSourceDevSection are hidden by default and developer-gated; their raw Hub/URL/token labels are not treated as release leaks without contrary runtime evidence. Existing PO12TechnicalWordsTests and #151/#166 changes are preserved. Historical Q-C-HOLOO-09 leak counts are not assumed current; stale items (Setup internal path, product agent question ID, etc.) need fresh confirmation before being called defects.
+
+Existing approved text: `سرویس کندو در دسترس نیست` and `تلاش دوباره`. Open wording decisions remain for action failures, duplicate/name clash, permission refusal, customer-route unavailable, local-only return, and whether Store ID/version/LAN address remain visible. Prepare focused PO challenge; no product-code change or merge before explicit approval.
+
+PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
+
+**Status:** PO-12 ACTIVE — evidence collection done for first pass; PO approval required before copy/code changes.
