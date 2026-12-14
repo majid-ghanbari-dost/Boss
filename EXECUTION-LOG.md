@@ -529,3 +529,14 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - Invoice revocation recommendation: separate audited/idempotent terminal transition to REVOKED, preserve immutable invoice/snapshot, record reason/actor/time/operation/device attribution; refund and inventory return are separate operations. invoice.cancel remains draft-only.
 - PO has not yet explicitly approved this permanent policy. No product branch/code/PR created. Continue contract investigation only; after policy approval prepare a focused Technical Challenge, then obtain separate implementation approval. No merge without PO approval.
 - LIVE-HANDOFF updated in commit ba3cb5e4f563837bb4b4bd7413dcf74855a70201.
+
+## 2026-12-15 — Invoice revocation architecture inspected (read-only)
+
+- On current product main e2e12025, Invoice.Revoke() exists but only transitions ISSUED to REVOKED; it stores no reason/actor/time/operation metadata.
+- HubOperationService has no invoice.revoke operation. invoice.cancel requires an active owned draft lock and retires a draft, so it cannot be reused for issued invoices.
+- HubInvoiceApiEndpoints has draft/item/issue routes but no revoke route.
+- Existing IHubTransaction.GetInvoice/SaveInvoice and IHubStore.Execute provide the required transaction seam: operation idempotency/replay/conflict, domain writes, operation record, replication outbox, and SQLite commit are performed atomically.
+- Invoice projection already exposes status and immutable issued payload/hash; tests must prove revoke changes status only and preserves snapshot/hash/items.
+- Existing issue/idempotency and immutability tests exist, but no revoke API/idempotency/audit tests were found in the inspected current test files.
+- Conclusion: implementation is feasible without a new persistence subsystem, but requires metadata contract + Hub operation + authenticated API + projection + UI + regression tests. No code, branch, or PR created; policy approval and then separate implementation approval remain required.
+- LIVE-HANDOFF architecture checkpoint commit: 7fd3e7da98629d4ed02167442903b9fb52fc2e78.
