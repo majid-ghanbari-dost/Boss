@@ -277,3 +277,13 @@ This ordering is provisional; update only after each task is closed or blocked.
 - No dedicated installer-smoke job/step is present in this run's observed installer job. Do not claim installer smoke, upgrade, or uninstall success.
 - Workflow-level CI run `49287647394` still reports in_progress although installer job succeeded; verify remaining jobs/final conclusion. Duplicate PR CI `49287658841` also remains in progress.
 - PO-06 acceptance still requires PO runtime inspection of CustomersPage at 1280px and minimum 1024px. No merge or release; SmartScreen remains PO-owned.
+
+
+## 2026-12-14 — PR #168 installer smoke verified SUCCESS
+- Refreshed CI jobs after installer artifact upload and discovered installer smoke job `151657195149`, which completed SUCCESS.
+- Primary CI run `49287647394` completed SUCCESS. Windows app/screenshots, installer, and installer smoke jobs all passed. Windows tests 451/451; Kandoo App run `49287659014` passed 605/605 app tests plus Windows and Android builds.
+- Installer smoke annotations confirmed: installer PASS; layout PASS; LocalAppData data folder PASS; Hub PASS; MAUI process remained running after 15s; first-launch Hub health HTTP 200 within 15s; Hub closed on app close and reopened on same port; upgrade PASS; uninstall PASS; final `SMOKE_ALL_HARD_CHECKS_PASSED`.
+- Smoke artifact `kandoo-install-smoke`, ID `16753272137`, size 25,212 bytes, ZIP SHA256 `4acb0eff867bb7681551afe4f73d52cf1f26b621c06d8c76a32934a391356ed8`; ZIP inspected and `smoke-outcome.txt` read: all hard checks passed.
+- Limitation: this smoke does not assert visible HWND/window. It tests app process survival and Hub health/reopen, plus installer/layout/data folder/upgrade/uninstall. Do not claim visible-window proof for PR #168.
+- Setup artifact ID `16753038030`; extracted EXE 92,585,994 bytes; EXE SHA256 `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6`.
+- Remaining PO-06 acceptance is real visual check of CustomersPage at 1280px and minimum 1024px. No merge or release; PR #168 remains open. SmartScreen remains PO-owned.
