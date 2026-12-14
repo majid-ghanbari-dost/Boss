@@ -287,3 +287,10 @@ This ordering is provisional; update only after each task is closed or blocked.
 - Limitation: this smoke does not assert visible HWND/window. It tests app process survival and Hub health/reopen, plus installer/layout/data folder/upgrade/uninstall. Do not claim visible-window proof for PR #168.
 - Setup artifact ID `16753038030`; extracted EXE 92,585,994 bytes; EXE SHA256 `b6a07f0a44851630293a8b50dfa32c04fa61d5c4b4f80307e368187bde2869a6`.
 - Remaining PO-06 acceptance is real visual check of CustomersPage at 1280px and minimum 1024px. No merge or release; PR #168 remains open. SmartScreen remains PO-owned.
+
+
+## 2026-12-14 — PO reports PR #168 installed app does not open
+- PO installed exact candidate artifact `16753038030` from PR #168 head `38a3722f14cc870457e220eab757cec834a2dc47` and reports Kandoo does not open after installation.
+- Re-inspected installer smoke job `151657195149`: MAUI check only accepts process survival after 15 seconds; it does not assert visible HWND/window or usable UI. M-025 checks Hub /health HTTP 200 and Hub close/reopen, not UI visibility. Thus green smoke was insufficient and prior statement that it proved app launch was overstated. User report is authoritative; candidate is not accepted.
+- PR #168 changes only CustomersPage.xaml.cs and PO01ThemeGateCustomersTests.cs; no startup/installer bootstrap source is changed. Do not assume PO-06 code is causal; inspect packaging/entrypoint and local logs.
+- No merge, no broad revert, no next mission. Preserve PO-06 work. Next: reproduce on clean Windows, compare exact installed payload/shortcut to last user-confirmed working version, collect local symptom/logs, add visible-window hard gate, then rebuild and ask PO to retest.
