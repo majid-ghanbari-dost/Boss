@@ -1,7 +1,7 @@
 # LIVE HANDOFF — Kandoo Executive
 
 آخرین به‌روزرسانی: 2026-12-14
-وضعیت: اصلاح کد در PR #167 آماده بررسی؛ CI ویندوزی در حال اجرا؛ هنوز Merge یا تحویل Setup انجام نشده است.
+وضعیت: PR #169 ادغام شده؛ CI اصلی و Installer smoke سبز؛ Setup نهایی منتشر شده؛ پذیرش روی رایانه PO در انتظار.
 
 ## نقش‌ها و قواعد
 - PO: کاربر؛ اختیار نهایی تصمیم‌ها و تأیید Merge.
@@ -507,3 +507,27 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - Release `main-latest` asset `Kandoo-Setup-x64.exe` (92,576,123 bytes) reports the same SHA256; version 1.1.0.1921, built from merge commit `16bff50`. Download: https://github.com/majid-ghanbari-dost/Kandoo/releases/download/main-latest/Kandoo-Setup-x64.exe . This is an unsigned moving build, not a signed stable release.
 - The actual EXE was extracted to the working delivery path `/mnt/data/Kandoo-Setup-x64.exe` and independently hashed to the same value.
 - PO must install and confirm visible launch on their own PC. Windows SmartScreen remains PO-owned; do not touch it. Do not mark user-PC acceptance before that confirmation.
+
+## 2026-12-14 21:29 +03:30 — Executive refresh: main verified, backlog re-triaged
+
+- Current product main HEAD: `5dc49c0e7ab67fc283036d0264b074155b8dc6f9`; its two latest commits after PR #169 are CI-generated `docs/STATUS.md` refreshes. Product code remains at merge commit `16bff5090c58ef882304485cd7a1408420872de0`.
+- PR #169 is merged and closed. Main CI `49342147768`, Kandoo App `49342147506`, and Installer smoke `151852858083` are SUCCESS. Smoke verified visible HWND on normal launch, first launch and reopen, plus upgrade/uninstall. Main-latest Setup artifact `16788591778`; extracted EXE SHA-256 `b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f`; version 1.1.0.1921, unsigned moving build. PO local acceptance remains unconfirmed.
+
+### Open PRs compared against current main `5dc49c0`
+- #165: 10 ahead / 35 behind. Hub ownership fix already included by merged #169; superseded, do not merge/re-port.
+- #159: 11 ahead / 39 behind. Back-tab re-presentation fix; do not reopen without fresh PO evidence because PO previously confirmed top Back works in downloaded build.
+- #146: 1 ahead / 66 behind; 2 files / +68 lines. M-031 unsaved-invoice discard guard exists on old branch; real keyboard/mouse journeys and screenshots unverified. Amount/status item blocked on C-PLAT list-response fields. Best candidate for next narrow Technical Challenge, not direct merge.
+- #143: 3 ahead / 72 behind; customer invoice product-row parity. Stale; no direct merge.
+- #141: 36 ahead / 76 behind; navigation journey/parent-based back. Broad stale branch; no direct merge and do not disturb PO-accepted Back behavior.
+- #129: 80 ahead / 66 behind; audit/capture gate. Broad stale branch; no direct merge.
+- #127: 1 ahead / 205 behind; Android no-customer-number invoice flow; mergeable=false and stale. Do not merge or port wholesale.
+- #88: 16 ahead / 222 behind; DEF-05 backup schedule display. Draft; owner visual acceptance remains required; no direct merge.
+
+### Open standalone issue
+- #120 remains OPEN/Backlog: customer invoice pages dark-mode audit. Last recorded branch evidence says 0 ahead / 673 behind; no current C-AND-CUST PR. Required evidence is real app light/dark screenshots of CustomerInvoicesPage and CustomerInvoiceDetailPage; synthetic captures do not count.
+
+### Executive next steps
+- Do not use open PR count as a completion percentage; several PRs are stale or superseded.
+- #169 is CI/artifact complete; only PO's own install/visible-launch confirmation remains. SmartScreen/signing stays PO-owned.
+- Recommended next technical focus: #146 M-031 unsaved-invoice guard. First compare its two-file diff against current main and current navigation contracts, verify whether behavior already exists, and define the smallest exact-head Windows journey test. No code, rebase, merge, or scope expansion before a written Technical Challenge and PO approval.
+- Keep #165 flagged as superseded by #169 and #159 as previously PO-accepted behavior; do not spend executor cycles on either.
