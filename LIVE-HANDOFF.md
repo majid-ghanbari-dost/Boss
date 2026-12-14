@@ -491,3 +491,10 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - Verified main is exactly merge commit `16bff5090c58ef882304485cd7a1408420872de0` (PR #169 merged/closed).
 - Main CI run `49342147768` and Kandoo App run `49342147506` are now IN_PROGRESS on the merge commit. At latest poll, design evidence, board rendering, Linux build/tests, Windows build, and App tests + Windows + Android job are running; no failure reported.
 - Keep delivery gated on these post-merge workflows, then retrieve the main-latest Setup artifact, verify its actual EXE SHA-256/manifest, and share the new installer to PO. Do not treat PR artifact ZIP digest as the EXE hash.
+
+
+## 2026-12-14 17:18 UTC — Main workflows: App green; installer smoke still running
+- On merge commit `16bff5090c58ef882304485cd7a1408420872de0`, Kandoo App workflow `49342147506` completed SUCCESS.
+- Main CI `49342147768`: all jobs through Windows app/screenshots and Installer build completed SUCCESS; only Installer smoke job `151852858083` remains IN_PROGRESS at `Install and smoke-test the installer (C-87-fix-12)`. No failure reported. Smoke log endpoint is not yet available while the step is running.
+- Main Setup artifact ID `16788591778` (`kandoo-hub-c87-setup-exe`) is present; archive size 92,097,857 bytes; archive digest `sha256:258aaa72891a1027a36c8c183e87bc060aad67123980e7112d925713ea02ffbe`. This is the ZIP artifact digest, not the inner Setup.exe SHA-256. Do not send as verified installer hash until extracted and checked.
+- Next: wait for installer smoke completion and verify visible HWND/first launch/reopen markers, download the main artifact, inspect manifest and compute the exact Setup.exe SHA-256, then provide the PO the verified installer link. Do not mark user-PC acceptance before PO's own test.
