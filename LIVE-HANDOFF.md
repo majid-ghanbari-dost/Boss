@@ -52,8 +52,11 @@
 - PR مستقل: https://github.com/majid-ghanbari-dost/Kandoo/pull/167
 - Head فعلی: `d05e0607cfc4f34e15483bfdf585279b63912665`; base main: `2ec36de35c1760b4ddf279d5ee753175600b09e3`; ahead 9 / behind 0.
 - تغییرات: اصلاح رقابت supervisorها (انتقال اصلاحات مرتبط PR #165 روی main جدید)، ثبت early-startup در `%LOCALAPPDATA%\Kandoo\logs\windows-startup.log`، instrumentation در WinUI/MAUI/WindowChrome و تبدیل smoke از process-alive نرم به تست سخت HWND قابل‌مشاهده در launch/relaunch.
-- تست‌های منبع برای ترتیب ثبت diagnostics و الزام visible-window اضافه شدند.
+- تست‌های منبع برای ترتیب ثبت diagnostics و الزام visible-window اضافه شدند؛ تست‌های اختصاصی ownership نیز در `M025HubSetupOwnershipTests.cs` اضافه شدند.
 - CI PR #167: run CI شماره `49276450128` و Kandoo App `49276450077` در وضعیت pending هنگام آخرین بررسی؛ نتیجه هنوز معلوم نیست.
 - PR #167 باز است، merged=false، mergeable=true. هیچ Merge انجام نشده است.
 - شرط موفقیت: Windows build/test/installer smoke سبز و annotations شامل `SMOKE_MAUI_WINDOW_PASS`, `M025_WINDOW_FIRST_LAUNCH_PASS`, `M025_WINDOW_REOPEN_PASS`.
 - اگر CI شکست خورد، failure را از job logs استخراج و همین PR را اصلاح می‌کنیم؛ Setup تازه فقط پس از موفقیت تست‌ها و تأیید نهایی PO تحویل می‌شود.
+
+- آخرین head پس از افزودن تست‌های regression مالکیت Hub: `d05e0607cfc4f34e15483bfdf585279b63912665`.
+- آخرین CI مربوط به این head در صف اجرا است؛ runهای 49276639231/49276649622 (CI) و 49276639225/49276649740 (Kandoo App) pending هستند. Run قبلی روی source تقریباً یکسان، Windows build و Ubuntu build/test و Hub publish smoke را با موفقیت گذرانده؛ Windows app/screenshots و Windows tests هنوز در حال اجرا هستند.
