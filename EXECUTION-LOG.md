@@ -334,3 +334,11 @@ This ordering is provisional; update only after each task is closed or blocked.
 - CI push run `49336839609`: all prerequisite jobs SUCCESS; Installer job `151832793528` IN_PROGRESS at “Build Kandoo-Setup-x64.exe with Inno Setup”.
 - Hard visible-window smoke is present in workflow source: visible HWND required within 30 seconds; M-025 first launch and reopen each require HWND. It has not yet run on this head because installer build is still pending/in progress.
 - No new Setup artifact/SHA and no installer-smoke result verified yet. Do not merge or claim launch fix accepted until the installer smoke passes and exact artifact identity is recorded.
+
+
+## 2026-12-14 16:53 UTC — Installer build complete; visible-window smoke running
+- Push CI run `49336839609`: Installer job `151832793528` SUCCESS; Setup.exe/fallback artifacts uploaded.
+- Dependent Installer smoke job `151833989921` is IN_PROGRESS at “Install and smoke-test the installer (C-87-fix-12)”. This job contains the hard visible HWND assertion and M-025 launch/reopen checks.
+- PR CI run `49336953085`: all prerequisite jobs SUCCESS; Installer job `151833677808` currently building Setup.exe.
+- Kandoo App push and PR runs both SUCCESS. No failure observed. No final Setup SHA or smoke PASS yet.
+- Do not merge until PR-triggered exact-head installer smoke also passes; continue to refresh this handoff as results change.
