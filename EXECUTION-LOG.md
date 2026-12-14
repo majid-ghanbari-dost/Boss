@@ -238,7 +238,7 @@ This ordering is provisional; update only after each task is closed or blocked.
 
 ## PO-06 exact-head CI progress — 2026-12-14
 
-- Current head `38a3722f14cc870457e220d5ee753175600b09e3`? No — verified current branch head is `38a3722f14cc870457e220eab757cec834a2dc47`.
+- Current branch head: `38a3722f14cc870457e220eab757cec834a2dc47`.
 - Latest CI run `49287647394`: Ubuntu build/tests, all-screen design evidence, design-board render, Changed paths, and Windows solution build have passed. Windows Hub publish/smokes and Windows tests remain in progress.
 - Latest Kandoo App run `49287659014` remains in MAUI workload installation; app tests and Windows/Android app publishing have not begun. Duplicate push run `49287647354` is at the same step.
 - Prior failure on head `5afadcf...` was a stale source-pinned test expecting the old 1500px outer-page breakpoint; corrected in existing test gate on current head. Await exact-head rerun.
