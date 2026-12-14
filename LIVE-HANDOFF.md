@@ -716,3 +716,13 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Next: inspect latest Actions results; fix compile/test failures; add missing coverage if needed; verify migration against an existing pre-revocation database; inspect replication outbox semantics; then move PR from draft only when ready. No merge without PO approval.
 
 **Status:** implementation in progress on PR #170; CI pending; no merge; Windows runtime acceptance still pending after a tested installer build.
+
+
+## 2026-12-15 02:22 +03:30 — PR #170 verification refinements
+
+- Latest product branch head: f4c17f88d93ea86b5e0986d401edf9f77135d705.
+- Added explicit same-operation-ID/different-payload conflict coverage. Corrected the expected operation-log behavior: a distinct rejected duplicate attempt is itself retained as an immutable rejected operation/outbox entry, while invoice audit state remains unchanged. Exact replay does not add a second operation record.
+- Updated SQLite migration comment and confirmed the invoice row mapper (not the draft-lock mapper) receives the four new revocation fields.
+- Stable per-invoice operation ID is used by the app so a retry after a lost response replays the original successful result instead of submitting a second revoke attempt.
+- Latest CI workflow run for this branch is queued/pending at checkpoint (run 49413261135); prior head runs are pending/in progress. No green result yet.
+- PR #170 remains draft and unmerged. Do not mark complete until latest-head CI is green and full review passes.
