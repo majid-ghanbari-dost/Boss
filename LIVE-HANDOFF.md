@@ -672,3 +672,19 @@ PO manually downloaded and installed the exact candidate Setup artifact `kandoo-
 - هیچ فایل محصولی تغییر نکرده است. گام بعدی فقط پس از تأیید اجرایی PO: شاخه مستقل، patch محدود، تست‌های PO12 و CI. PR بدون تأیید جداگانه PO ادغام نمی‌شود.
 
 **وضعیت:** PO-12 — سیاست واژگانی تأیید شد؛ Technical Challenge آماده است؛ اجرای کد در انتظار تأیید اجرایی سند.
+
+
+## 2026-12-15 02:14 +03:30 — GitHub status reconciliation and invoice revocation gate
+
+- Product main HEAD directly verified: e2e12025af62630efc6271611fc9bcc482ce0a45 (M-042 documentation/status refresh). This is not a new product-code release.
+- Product-code baseline of the current main-latest Windows release remains PR #169 merge commit 16bff5090c58ef882304485cd7a1408420872de0. Setup asset: 92,576,123 bytes; recorded EXE SHA-256 b128a5c23e859016ba4ae92185647894f62c069629929f6c5ac047fbaa65e54f; version 1.1.0.1921. This recorded hash is for the #169 build and has not been independently tied to the later docs-only main HEAD.
+- Latest release asset listing also contains Android APK (43,970,817 bytes); presence alone does not establish real-device acceptance or exact approved-commit identity.
+- Direct API inventory: 8 open PRs (#165, #159, #146, #143, #141, #129, #127, #88). Several are stale or superseded; open PR count is not progress. #165 superseded by #169; #159 previously PO-accepted. Preserve prior per-PR triage; do not merge/port stale branches wholesale.
+- PO-06 and PO-01 are CLOSED by direct PO confirmation. Windows startup is CLOSED by PO confirmation and merged #169. SmartScreen remains PO-owned.
+- Invoice void is not a real revocation: current UI only displays a status/intention message. Frozen D10 requires issued invoices to remain immutable and permits terminal REVOKED or SUPERSEDED + replacement; inventory is append-only; each mutation carries operation_id and device_id. invoice.cancel is draft cancellation only and must not be reused for issued invoice revocation.
+- Recommended but NOT YET PO-approved policy: a separate audited/idempotent issued-invoice revocation operation; preserve original invoice/snapshot; record reason, actor, time, operation/device attribution; do not automatically refund money or restore inventory; replacement invoice is separate and linked to original.
+- No product code, branch, or PR has been created for revocation. Await explicit PO policy approval; then prepare a focused Technical Challenge and obtain separate implementation approval before coding. No merge without PO approval.
+- Continue inspecting current-main domain/API/store persistence contracts without code changes. Keep PO-12 terminology implementation separately gated; do not bundle it into revocation.
+- This checkpoint supersedes older statements that PO-06 remains active and updates the recorded product main baseline from 5dc49c0 to e2e12025.
+
+**Current status:** main e2e12025; #169 delivery/startup closed; PO-06/PO-01 closed; PO-12 implementation gate pending; invoice-revocation policy awaiting explicit PO approval.
