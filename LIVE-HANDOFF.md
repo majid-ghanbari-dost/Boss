@@ -824,3 +824,11 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - PR #170 remains OPEN/DRAFT/UNMERGED. New head: 3666a62df468ede02b05e7417f82e16b3604b5b6. The failed CI run targets prior head c00c89b and is superseded by this test-only correction.
 - At checkpoint, Windows test job and Windows app/screenshots job were still running on c00c89b. App workflow 49419235597 and overlapping CI runs 49419235625 were still running on c00c89b. Their results are not the verdict for new head 3666a62. Poll newly triggered exact-head workflows, inspect Windows publish/screenshots, and ensure the Installer + Installer smoke lanes run after the latest commit.
 - No merge without PO approval. SmartScreen remains PO-owned and excluded.
+
+## 2026-12-15 03:36 +03:30 — Latest-head CI rerun confirmed
+
+- Latest product head: 3666a62df468ede02b05e7417f82e16b3604b5b6. PR #170 remains open/Draft/unmerged.
+- New CI run 49420332784 has completed Changed paths SUCCESS. Its job log confirms 12 changed files and `CI_FLAGS build=true installer=true`; Windows app/installer lanes are therefore expected to run in this exact-head CI. Build (Windows), Linux build/test, design render and design evidence jobs are queued.
+- New CI run 49420340735 and App run 49420340759 were pending with no jobs at this poll; continue polling. Previous CI run 49419228108 exposed one test-only issue (attempt to SaveInvoice on an immutable issued invoice) and is superseded by commit 3666a62, which commits the schema migration using an unrelated SaveProduct write.
+- Prior evidence on c00c89b remains supporting only: Windows Build SUCCESS; Hub publish/C-14/C-22 smoke SUCCESS; design render/evidence SUCCESS; Core 150/150 and Cloud 59/59 passed; Hub 156/157 with the one migration test failure now corrected. Windows tests and app/screenshots were still running on that superseded head.
+- Required acceptance still pending on exact latest head: all Hub tests including manager-only revoke/operator 403 and legacy DB migration; Windows full tests; app publish/screenshots; real Setup.exe build and installer smoke. No merge without PO approval. SmartScreen remains PO-owned.
