@@ -29,3 +29,6 @@
 
 - پس از اولین PR، تست regression مستقل `M025HubSetupOwnershipTests.cs` نیز به branch اضافه شد؛ head جدید `d05e0607cfc4f34e15483bfdf585279b63912665`.
 - Run قبلی CI: Ubuntu build/test success، Windows build success، Hub publish smoke success؛ Windows tests و Windows app/screenshots هنوز in_progress در آخرین بررسی.
+
+- CI روی head نهایی `d05e0607cfc4f34e15483bfdf585279b63912665`: Ubuntu build/test success، Windows build success، design evidence success؛ Windows tests و Hub smoke در حال اجرا.
+- Kandoo App workflow روی همان head هنوز در مرحله نصب MAUI workloads است؛ نتیجه Windows/Android app test نهایی نیست.
