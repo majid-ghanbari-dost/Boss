@@ -673,3 +673,15 @@ PO-06 and PO-01 closed by direct PO confirmation on installed Windows build.
 - IMPORTANT publication distinction: both Windows Setup.exe and Android APK were built and uploaded as workflow artifacts, but the release publisher ran with `-Rehearse`. Logs say PUBLISH_REHEARSAL_OK and describe what would be uploaded; no live `main-latest` release/tag update was performed. Do not call these publicly published releases.
 - Android build emitted existing warnings (MAUI implicit package reference validation, malformed XML docs in OwnerSessionRenewal, nullability/obsolete APIs, etc.); build succeeded. These warnings are not blockers for this invoice revocation PR but should be tracked separately if the user requests cleanup.
 - All required code/CI/installer checks for this PR now pass on latest head. Remaining human/PO acceptance: user should install and verify the Setup.exe on their own Windows machine and inspect revocation UX/permissions; PO approval is required before merge. SmartScreen remains PO-owned and excluded. Do not merge automatically.
+
+
+## 2026-12-16 15:53 +03:30 — PO-approved merge of audited invoice revocation PR #170
+
+- PO explicitly authorized merge, conditional on no harm to the overall project and reversibility of any later-discovered defect.
+- Before merge, rechecked PR #170: open, draft, mergeable=true, exact head `3666a62df468ede02b05e7417f82e16b3604b5b6`; both exact-head GitHub Actions workflows (`CI` run `49420340735` and `Kandoo App` run `49420340759`) completed SUCCESS.
+- Marked PR ready for review, then squash-merged with expected head SHA guard. GitHub returned `merged=true`; PR #170 is now closed/merged.
+- Merge commit on `main`: `c8a9415577e88480cf209e0c8933fb356b682cfd`.
+- Feature delivered to main: audited/idempotent issued-invoice revocation, manager-level authorization, immutable invoice history/items/hash, SQLite audit migration and restore mapping, API/UI integration, and explicit no-automatic-refund/no-inventory-return behavior.
+- Merge is reversible through a normal corrective/revert commit if a defect is found; no force-push or history rewrite was used. No evidence currently indicates regression, but post-merge CI on `main` remains to be checked.
+- The previously built Setup.exe/APK remain workflow artifacts from the pre-merge PR head; no public release/tag was published. Do not describe the merged commit as a newly released installer.
+- SmartScreen/signing remains PO-owned and excluded.
