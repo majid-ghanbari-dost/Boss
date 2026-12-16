@@ -857,3 +857,10 @@ A real revoke is feasible using the existing Hub operation transaction and repli
 - Merge is reversible through a normal corrective/revert commit if a defect is found; no force-push or history rewrite was used. No evidence currently indicates regression, but post-merge CI on `main` remains to be checked.
 - The previously built Setup.exe/APK remain workflow artifacts from the pre-merge PR head; no public release/tag was published. Do not describe the merged commit as a newly released installer.
 - SmartScreen/signing remains PO-owned and excluded.
+
+
+### Post-merge verification checkpoint — 2026-12-16 15:53 +03:30
+- GitHub `main` branch now points exactly to merge commit `c8a9415577e88480cf209e0c8933fb356b682cfd`; PR #170 is merged and closed.
+- Post-merge push workflows have started on the exact main commit: CI run `49796163112` and Kandoo App run `49796163268`.
+- At this checkpoint, Changed paths, design render and all-screen design evidence are SUCCESS; Ubuntu build/test and Windows build are IN_PROGRESS; App tests + Windows + Android are IN_PROGRESS. No post-merge failure observed yet; final green verdict is pending.
+- The exact-head pre-merge CI/App runs `49420340735` and `49420340759` were both SUCCESS. Do not confuse those with the newly running post-merge workflows.
