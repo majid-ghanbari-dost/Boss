@@ -1,3 +1,32 @@
+# بازبینی فنی PR #173 پس از Ready for review — 2026-12-17 ساعت 20:xx تهران
+
+## وضعیت زنده GitHub
+- PR [#173](https://github.com/majid-ghanbari-dost/Kandoo/pull/173) از Draft خارج شده؛ Open و Unmerged است.
+- Head: `c56c8cf0d728535b476f260910e1650379e97e22`; base/main: `1a35d90d8d0206f43b3873d818c7bc2488b0db1e` (main هم‌اکنون همین SHA است).
+- `mergeable=true`, `mergeable_state=clean`; تداخل ادغام دیده نمی‌شود.
+- 8 فایل تغییرکرده، 6 commit، 368 addition و 103 deletion.
+- هیچ review رسمی ثبت نشده؛ یک گزارش کامنت از مالک repo وجود دارد.
+- #172 هنوز Open و Unmerged است؛ PR #173 جانشین کاری آن است و طبق توضیح PR تغییرات جاری #172 را در شاخه خود دارد. #172 را فعلاً دست نزنید.
+
+## CI و تست‌ها
+- روی head بالا 24 check-run: **22 success، 2 skipped، صفر failure/pending**. دو مورد Stage-2 evidence به‌دلیل path filter skip شده‌اند.
+- [CI run](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50039471933) و [Kandoo App run](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50039472048) هر دو completed/success.
+- App tests: 621/621 موفق. سایر مجموعه‌ها: Core 150، Cloud 59، Hub 158، Capture 24، HolooConnector 64؛ مجموع 455/455 موفق.
+- Installer smoke موفق: نصب، ساختار فایل‌ها، پوشه داده، اجرای Hub، بازشدن پنجره برنامه، چرخه بسته‌شدن/بازشدن مجدد برنامه و Hub، ارتقا و uninstall. این تست، بازیابی واقعی owner-session پس از 401 را اجرا نمی‌کند.
+- ضعف شواهد تصویری: در job ویندوز، capture فقط 1/10 صفحه را ثبت کرده؛ مسیرهای Products، Customers، Accounting و چند صفحه دیگر با SCREEN_NOT_REACHED رد شده‌اند. این warningها job را fail نکرده‌اند، اما مدرک بصری برای پنل مدیریت گروه‌ها محسوب نمی‌شوند.
+
+## بازبینی کد — یافته‌ها
+1. **ریسک متوسط در recovery نشست مالک (نیازمند اصلاح/توضیح):** `TryRenewAsync` برای هر پاسخ non-2xx فقط `false` برمی‌گرداند؛ سپس `RenewWithRecoveryAsync` بدون تفکیک 401/403/503 از 429 یا 5xx، Hub محلی را با `EnsureStartedWithCurrentProof` restart می‌کند. پاسخ موقت سرور/قفل دیتابیس/محدودیت نرخ نباید خودکار باعث کشتن و راه‌اندازی مجدد Hub شود. نتیجه و status/code پاسخ renewal را تفکیک کنید؛ restart فقط برای خطاهای مشخص proof/auth یا Hub غیرقابل‌دسترس انجام شود.
+2. **خلأ آزمون مهم:** تست‌های جدید شامل retry مصنوعی محصول پس از 401 و تست trivial نبودن token/Hub هستند؛ هیچ integration test مسیر واقعی `RenewWithRecoveryAsync` را با Hub واقعی، proof نامعتبر/مفقود، restart و تمدید موفق اثبات نمی‌کند. خود توضیح PR نیز تست recovery روی دستگاه واقعی را unverified اعلام می‌کند.
+3. **پنل مدیریت گروه‌ها:** منطق جدید در کد قابل‌فهم است، اما آزمون M028 عمدتاً assertion متنی روی source است، نه تعامل UI. از سوی دیگر capture CI نتوانسته به Products برسد؛ بنابراین بازشدن/بسته‌شدن، unsaved prompt، wrap دکمه‌ها و عرض فیلدها در UI واقعی تأیید نشده‌اند.
+
+## تصمیم بازبینی
+- **پیشنهاد: فعلاً Merge نشود.** CI سبز و build قابل‌قبول است، اما این به‌تنهایی recovery حساس نشست را تأیید نمی‌کند.
+- از مدیر پروژه/عامل بخواهید مورد 1 را محدود و امن کند، مورد 2 را با integration test واقعی پوشش دهد، و برای مورد 3 شواهد اجرای پنل در Windows (یا UI test قابل‌اعتماد) ارائه کند.
+- پس از push شدن head جدید، SHA و همه checkها از نو بررسی شود. هیچ ادغامی بدون تأیید صریح PO انجام نشود.
+
+---
+
 # وضعیت زنده جدید — بازبینی 2026-12-17 ساعت 16:09 به وقت تهران
 
 > این بازبینی، snapshotهای قدیمی پایین فایل را برای وضعیت فعلی PRها به‌روزرسانی می‌کند. هیچ تغییری در مخزن Kandoo یا شاخه main آن انجام نشده است.
