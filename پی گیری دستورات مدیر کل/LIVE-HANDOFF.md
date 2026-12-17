@@ -10,7 +10,7 @@
 - Head فعلی: `c56c8cf0d728535b476f260910e1650379e97e22`.
 - GitHub گزارش می‌دهد `mergeable=true` و `mergeable_state=clean`، اما Draft بودن مانع ادغام است.
 - متن PR می‌گوید تغییرات جاری #172 در شاخه کاری #173 وارد شده‌اند؛ #172 خودش دست‌نخورده باقی مانده است.
-- دو workflow مرتبط روی همین SHA کامل و موفق‌اند: [Kandoo App #1334](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50010310000) و [CI #1995](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50010310001).
+- دو workflow مرتبط روی همین SHA کامل و موفق‌اند: [Kandoo App #1334](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50039472048) و [CI #1995](https://github.com/majid-ghanbari-dost/Kandoo/actions/runs/50039471933).
 - برای همین SHA تعداد 24 check-run دیده می‌شود: 20 موفق و 4 مورد Skip؛ هیچ check-run شکست‌خورده یا در حال اجرا نیست. دو مورد Stage-2 عمداً Skip شده‌اند. وضعیت Combined commit status به‌دلیل نداشتن status context جداگانه `pending` نمایش داده می‌شود؛ بنابراین آن را با 24 check-run اشتباه نگیرید.
 - **اقدام PO:** فقط PR #173 را در GitHub به Ready for review تبدیل کند. این کار تأیید ادغام نیست.
 - پس از Ready، مدیر اجرایی باید head و تمام checkها را دوباره بررسی کند. ادغام فقط با تأیید صریح PO مجاز است.
