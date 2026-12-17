@@ -1,6 +1,7 @@
-# بازبینی فنی PR #173 پس از Ready for review — 2026-12-17 ساعت 20:xx تهران
+# بازبینی فنی PR #173 پس از Ready for review — 2026-12-17 ساعت 20:23 تهران
 
 ## وضعیت زنده GitHub
+> این بازبینی جدیدتر از snapshot ساعت 16:09 در پایین فایل است و وضعیت Draft/تعداد checkهای آن snapshot را اصلاح می‌کند.
 - PR [#173](https://github.com/majid-ghanbari-dost/Kandoo/pull/173) از Draft خارج شده؛ Open و Unmerged است.
 - Head: `c56c8cf0d728535b476f260910e1650379e97e22`; base/main: `1a35d90d8d0206f43b3873d818c7bc2488b0db1e` (main هم‌اکنون همین SHA است).
 - `mergeable=true`, `mergeable_state=clean`; تداخل ادغام دیده نمی‌شود.
